@@ -5,8 +5,10 @@
 ![Plataforma](https://img.shields.io/badge/plataforma-PC%20%2F%20Steam-lightgrey)
 
 Tradução para **português brasileiro** do conteúdo novo do mod
-**Demon and Skill Expansion** para *Shin Megami Tensei V: Vengeance*
-(SMT5V), na versão de PC (Steam).
+**Demons expansion pack** (Demon and Skill Expansion), de **CC Sims**,
+para *Shin Megami Tensei V: Vengeance* (SMT5V), na versão de PC
+(Steam). Página do mod: https://gamebanana.com/mods/528162
+(versão de referência desta tradução: **Sp014**).
 
 > Projeto de fã, sem fins lucrativos e sem qualquer afiliação com a
 > Atlus, a SEGA ou o autor do mod. Veja [Créditos e aviso legal](#créditos-e-aviso-legal).
@@ -15,7 +17,8 @@ Tradução para **português brasileiro** do conteúdo novo do mod
 
 - [Motivação](#motivação)
 - [O que está traduzido](#o-que-está-traduzido)
-- [O que ainda não está traduzido](#o-que-ainda-não-está-traduzido)
+- [O que não está traduzido / fora de escopo](#o-que-não-está-traduzido--fora-de-escopo)
+- [Bug conhecido do mod pai](#bug-conhecido-do-mod-pai)
 - [Como funciona](#como-funciona)
 - [Instalação (para quem só quer jogar)](#instalação-para-quem-só-quer-jogar)
 - [Como gerar o pak a partir das fontes](#como-gerar-o-pak-a-partir-das-fontes)
@@ -29,10 +32,12 @@ Tradução para **português brasileiro** do conteúdo novo do mod
 *Shin Megami Tensei V: Vengeance* já tem tradução oficial para português
 brasileiro — o jogo inteiro pode ser jogado em pt-BR. O problema aparece
 ao instalar o mod **Demon and Skill Expansion**: ele adiciona demônios,
-skills e uma mecânica nova (Chain Effect), mas só traz textos em inglês
-e chinês. Na prática, quem joga em português passa a ver os demônios
-novos, seus perfis e suas skills em inglês, quebrando a imersão bem no
-conteúdo que o mod adiciona.
+skills e uma mecânica nova (Chain Effect), mas **não suporta pt-BR** —
+os idiomas listados pelo autor são japonês, inglês, chinês simplificado
+e tradicional, coreano, francês, italiano, alemão e espanhol. Na
+prática, quem joga em português passa a ver os demônios novos, seus
+perfis e suas skills em inglês (ou como placeholder), quebrando a
+imersão bem no conteúdo que o mod adiciona.
 
 A ideia deste projeto é simples: **traduzir só o conteúdo novo do mod**,
 sem tocar em nada que já existe em português oficial. As tabelas de
@@ -41,43 +46,72 @@ base, injetando apenas os textos novos já traduzidos. Assim, demônios e
 skills nativos continuam exatamente como a Atlus os traduziu — nome,
 história e tudo — e só o que o mod criou aparece traduzido por nós.
 
+Para chegar lá, comparamos **todas as 37 tabelas** de texto do mod com a
+pasta `BinTable` pt oficial inteira do jogo base (exportada via FModel):
+o "buraco" de cada tabela é o texto que existe no mod e está
+`NOT USED`/ausente no pt oficial. O inventário completo está em
+[`inventario/INVENTARIO-2026-12-27.md`](inventario/INVENTARIO-2026-12-27.md).
+A planilha-fonte do autor do mod (`SkillandChainEffectsdata`, com nomes
+e descrições de skills e os efeitos em cadeia em chinês/inglês/japonês)
+foi usada como referência de consulta para termos ambíguos.
+
 ## O que está traduzido
 
-Estado atual: **v3 mesclada, validada em jogo**.
+Estado atual: **v7, tradução completa das 21 tabelas com buraco,
+validada em jogo** (o jogo abre, o save carrega e os textos novos
+exibem em português).
 
 | Tabela | O que foi traduzido |
 | --- | --- |
-| `DevilProfile` | **66 perfis** completos, com acentos: os demônios novos do mod (Ares, Vesta, Sekhmet, Dullahan, Mammon, Melusine, Trish etc.) e os perfis reescritos pela mecânica **Chain Effect**, inclusive em demônios do jogo base. |
-| `SkillName` | **70 nomes de skills** do mod traduzidos. Outros 8 (skills das Qadištu) já tinham nome oficial em português para a mesma skill — ex.: "Mandato das Qadištu" — e foram mantidos no oficial, em vez de retraduzidos. |
-| `CharacterName` | **16 nomes de demônios novos** injetados, sem alterar nenhum nome nativo. |
+| `CharacterName` | **290 nomes de demônios** que só existem no mod, injetados sem alterar nenhum nome nativo. |
+| `DevilProfile` | **329 perfis** completos, com acentos (66 na primeira leva + 263 na leva final): demônios novos do mod e perfis reescritos pela mecânica **Chain Effect**, inclusive em demônios do jogo base. |
+| `SkillName` | **441 nomes de skills**: 70 na v3 (outros 8 das Qadištu já tinham nome oficial em português — ex.: "Mandato das Qadištu" — e foram mantidos no oficial), 156 na v4 e 215 nas entradas anexadas do mod na v6. "Summon: X" virou "Invocar: X". |
+| `SkillHelpMess` | **371 descrições de skills**, com as tags do jogo (`<skill_tgt>`, `<skill_elm 0>`, `<skill_minhit>`/`<skill_maxhit>`, `<skill_bst N>`) preservadas. |
+| `LoadingMess` | **45 textos de tela de loading** com a lore dos demônios novos. |
+| `DevilRace` | **7 raças novas**: Sagrado, Tenma, Onmyo, Invocador, Renomado, Bruxa e Ceifador (termos japoneses mantidos, como as raças nativas fazem). |
+| `ItemName` / `ItemHelpMess` | **11 itens** (incluindo as essências no padrão nativo "Essência de X") e **3 descrições de item**. |
+| `GardenSpeechMsg_*` (13 tabelas) | Falas de jardim dos demônios novos, reaproveitando a tradução oficial equivalente. |
 
 Pontos importantes:
 
-- **Texto nativo intacto.** A base das três tabelas é a oficial pt do
-  jogo. A Grã-Pixie, por exemplo, continua "Grã-Pixie", com nome e
+- **Texto nativo intacto.** A base de todas as tabelas é a oficial pt
+  do jogo. A Grã-Pixie, por exemplo, continua "Grã-Pixie", com nome e
   história oficiais — nada volta para o inglês.
 - **Acentos completos.** Os textos traduzidos não são encurtados nem
   perdem acento para caber no espaço original (veja
   [Detalhes técnicos](#detalhes-técnicos)).
 - **Terminologia do jogo.** Sempre que o jogo base já tem um termo
   oficial em português, ele é reaproveitado em vez de inventarmos uma
-  tradução paralela.
+  tradução paralela. Nomes próprios consagrados (Chaturbhuja, Mjolnir,
+  Niflheim, Mantra etc.) foram mantidos como estão.
 
-## O que ainda não está traduzido
+## O que não está traduzido / fora de escopo
 
-Para ser transparente sobre o escopo atual:
+Para ser transparente sobre o escopo:
 
-- **Descrições de skills, itens, missões e demais tabelas do mod**
-  (são dezenas de tabelas de texto) seguem como o mod as entrega, em
-  inglês. Por enquanto, a tradução cobre perfis de demônios, nomes de
-  skills e nomes de demônios.
-- **88 skills duvidosas** (índices 1080–1179 da `SkillName`, listadas em
-  [`skills-duvidosas.json`](skills-duvidosas.json)) ainda não foram
-  traduzidas: é uma mistura de skills únicas do jogo base com possíveis
-  skills novas do mod, e traduzir sem identificar cada uma arriscaria
-  divergir do nome oficial em português.
+- **20 das 37 tabelas do mod têm buraco zero** — missão, fala de NPC e
+  navegador, tutorial e afins já são cobertos pelo português oficial do
+  jogo base, então não entram no pak filho. A tabela numérica de
+  ordenação alfabética (`DevilUIGraphicsLocalizedNameSortIdTable`)
+  também fica de fora de propósito: usar a do mod quebraria a ordenação
+  em português.
+- **Textos fora das tabelas BinTable** (a parte de DLL/UE4SS do mod,
+  imagens, ícones) não são alcançados por esta tradução, que é só de
+  tabelas de texto.
 - **Atualizações do mod** podem adicionar entradas novas ou mudar
-  índices, o que exigiria refazer a mescla das tabelas.
+  índices, o que exigiria refazer o inventário e a mescla. A referência
+  atual é a versão **Sp014** do mod.
+
+## Bug conhecido do mod pai
+
+Num encontro específico, uma **Holawaka** aparece exibindo o nome
+"Jack Frost" e não é recrutável. Isso **já acontece só com o mod
+original em português, sem esta tradução**: no jogo sem mod, quem vem
+naquele encontro é o Mokoi, com nome certo — ou seja, ela nem deveria
+aparecer ali. É comportamento do mod pai num idioma sem suporte
+oficial, não uma regressão da tradução (relatos parecidos existem para
+outros idiomas na página do mod). O registro técnico completo está em
+[`FORMATO-E-REINJECAO.md`](FORMATO-E-REINJECAO.md).
 
 ## Como funciona
 
@@ -87,7 +121,7 @@ redistribuir nem modificar o mod original:
 - **Pai:** o `Demon Expansion.pak` original do mod (~3,2 GB), intocado,
   instalado normalmente.
 - **Filho:** o `zzDemonExpansion.pt-br_P.pak` (poucos MB), contendo
-  **só as três tabelas de texto** traduzidas/mescladas.
+  **só as 21 tabelas de texto** traduzidas/mescladas.
 
 Detalhes que fazem isso funcionar:
 
@@ -114,8 +148,8 @@ Com o pak filho em mãos, a instalação é só copiar um arquivo:
 1. Coloque o `zzDemonExpansion.pt-br_P.pak` na pasta
    `<SMT5V>\Project\Content\Paks\~mods`, ao lado do
    `Demon Expansion.pak`.
-2. Abra o jogo. Os perfis e nomes traduzidos já devem aparecer em
-   português, e o restante continua no português oficial.
+2. Abra o jogo. Os textos traduzidos já devem aparecer em português, e
+   o restante continua no português oficial.
 
 Para remover a tradução, basta apagar o `zzDemonExpansion.pt-br_P.pak`
 da pasta `~mods`. Nada do jogo ou do mod é alterado.
@@ -133,44 +167,45 @@ Você vai precisar de:
 
 - **FModel** — para exportar as tabelas oficiais pt do jogo base.
 - **UnrealPak** — para empacotar as tabelas geradas no pak filho.
-- **Python 3** — para rodar o script de mescla.
+- **Python 3** — para rodar os scripts de mescla.
 
-Passo a passo:
+A geração é uma cadeia de versões (v3 → v4 → v5 → v6 → v7), cada script
+partindo das tabelas geradas pela versão anterior. Nenhum binário do
+jogo ou do mod está neste repositório, por serem arquivos de terceiros —
+você os extrai da sua própria instalação:
 
 1. **Exporte as tabelas oficiais pt** do jogo base com o FModel
-   (botão direito no arquivo → *Export* → *Raw Data*), a partir de
-   `Project/Content/L10N/pt/Blueprints/Gamedata/BinTable/`:
-   - `Camp/Status/DevilProfile` (`.uasset` + `.uexp`)
-   - `Battle/Skill/SkillName` (`.uasset` + `.uexp`)
-   - `Common/CharacterName` (`.uasset` + `.uexp`)
-
-   Guarde-as numa pasta `oficial-pt/`, ao lado dos scripts.
-
-2. **Separe as tabelas em inglês do mod** (`DevilProfile`, `SkillName` e
-   `CharacterName` de `L10N/en/...` do pak do mod) e as tabelas
-   intermediárias que o script espera — os caminhos exatos estão no
-   cabeçalho e no corpo de
-   [`build_final_v3.py`](build_final_v3.py). Nenhum desses binários está
-   neste repositório, por serem arquivos de terceiros.
-
-3. **Gere as tabelas mescladas:**
+   (botão direito na pasta → *Export Folder* → *Raw Data*), a partir de
+   `Project/Content/L10N/pt/Blueprints/Gamedata/BinTable/`, e guarde-as
+   numa pasta `oficial-pt/`, ao lado dos scripts.
+2. **Separe as tabelas em inglês do mod** (`L10N/en/...` do pak do mod)
+   numa pasta `mod-en/`. Os caminhos exatos que cada script espera estão
+   no cabeçalho e no corpo dele.
+3. **Rode os scripts em ordem**, gerando `final-v3/` até `final-v7/`:
 
    ```text
    python build_final_v3.py
+   python build_final_v4.py
+   python build_final_v5.py
+   python build_final_v6.py
+   python build_final_v7.py
    ```
 
-   O script injeta os textos traduzidos sobre a base oficial pt e grava
-   o resultado em `final-v3/` (as três tabelas `.uexp`/`.uasset` e o
-   `build-info-v3.json` com os metadados da geração).
-
-4. **Monte a estrutura do pak** com as tabelas geradas, respeitando os
-   caminhos originais:
+   Cada script valida a própria saída (re-extração, tamanhos, zero
+   `NOT USED` onde o mod tem texto, textos nativos intactos) e grava um
+   `build-info-vX.json` com os metadados da geração. O v7 corrige os
+   índices FName das entradas anexadas (veja
+   [Detalhes técnicos](#detalhes-técnicos)) — não pule ele.
+4. **Monte a estrutura do pak** com as 21 tabelas de `final-v7/`
+   (`.uexp` + `.uasset` de cada uma), respeitando os caminhos originais:
 
    ```text
    Project\Content\L10N\pt\Blueprints\Gamedata\BinTable\
-   ├── Battle\Skill\SkillName.uasset / .uexp
-   ├── Camp\Status\DevilProfile.uasset / .uexp
-   └── Common\CharacterName.uasset / .uexp
+   ├── Battle\Skill\SkillName, SkillHelpMess
+   ├── Camp\Status\DevilProfile
+   ├── Common\CharacterName, DevilRace, LoadingMess
+   ├── Garden\SpeechType\GardenSpeechMsg_* (13 tabelas)
+   └── Item\ItemName, ItemHelpMess
    ```
 
 5. **Empacote com o UnrealPak**, gerando o pak filho direto na pasta de
@@ -196,20 +231,29 @@ com o histórico de testes em jogo, está em
   entradas no formato FString do Unreal: um hash de 32 caracteres
   seguido do texto. Texto com acento é gravado em UTF-16LE (comprimento
   negativo); sem acento, em ANSI/ASCII.
-- **A causa raiz dos erros** ("Corrupt data found" e crash na abertura)
-  nas primeiras tentativas: cada entrada carrega um campo `Size` nas
-  suas FPropertyTags serializadas, em `offset_hash-31`, sempre igual a
-  `55 + payload do texto`. Mudar o comprimento de um texto sem
-  atualizar esse `Size` dessincroniza o parser do jogo. Não era o
-  tamanho total do arquivo, nem os acentos.
+- **Primeira causa raiz** ("Corrupt data found" e crash nas primeiras
+  tentativas): cada entrada carrega um campo `Size` nas suas
+  FPropertyTags serializadas, em `offset_hash-31`, sempre igual a
+  `55 + payload do texto`. Mudar o comprimento de um texto sem atualizar
+  esse `Size` dessincroniza o parser do jogo. Não era o tamanho total
+  do arquivo, nem os acentos.
 - Com o `Size` atualizado por entrada (e os tamanhos do cabeçalho e do
   `.uasset` ajustados), os textos traduzidos podem ter **comprimento
-  livre** — completos e com acentos. Isso foi validado em jogo.
-- A `SkillName` oficial pt tem **950 entradas**, contra **2000** na do
-  mod. As entradas 950–1999 são anexadas a partir da tabela do mod (com
-  os nomes traduzidos onde aplicável) e a contagem de entradas no
-  cabeçalho (int32 no offset 33) é atualizada de 950 para 2000.
-  Também validado em jogo.
+  livre** — completos e com acentos. Validado em jogo.
+- Tabelas em que o mod tem mais entradas que o pt oficial (ex.:
+  `SkillName` e `SkillHelpMess`, 950 no oficial contra 2000 no mod;
+  `DevilRace`, 50 contra 54) têm as entradas extras **anexadas** a
+  partir da tabela do mod, com a contagem de entradas do cabeçalho
+  (int32 no offset 33) atualizada.
+- **Segunda causa raiz** (crash da v6 ao abrir o jogo): os prefixos das
+  entradas anexadas contêm índices **FName** que apontam para o name map
+  do `.uasset` **em inglês** do mod, mas o pak filho usa o `.uasset`
+  **pt oficial**, cujo name map é menor. Índice fora do mapa na carga
+  da tabela = crash. A v7 remapeia esses índices para o name map pt
+  (na `SkillHelpMess`, −1050 nos FName de propriedade e labels para um
+  nome genérico existente; na `DevilRace`, labels das raças anexadas
+  idem) e valida que **todo FName de todas as 21 tabelas** está dentro
+  do name map pt correspondente.
 - Os hashes das entradas diferem entre idiomas e não são validados
   contra o texto; a mescla mantém o hash da tabela base de cada
   entrada.
@@ -219,20 +263,22 @@ com o histórico de testes em jogo, está em
 | Arquivo/pasta | O que é |
 | --- | --- |
 | `README.md` | Este documento. |
-| `FORMATO-E-REINJECAO.md` | Formato das tabelas BinTable, causa raiz dos erros, técnicas usadas (slot exato na v2, mescla + comprimento livre na v3) e resultados dos testes em jogo. |
+| `FORMATO-E-REINJECAO.md` | Formato das tabelas BinTable, causas raiz dos erros (Size por entrada; FName/name map), técnicas por versão e resultados dos testes em jogo. |
+| `inventario/` | Inventário completo das 37 tabelas do mod vs. pt oficial (`INVENTARIO-2026-12-27.md`) e o parser usado (`parse_tabela.py`). |
 | `extraido/` | Textos extraídos das tabelas em inglês do mod, em JSON (`CharacterName`, `DevilProfile`, `SkillName`). |
-| `traducao-lote1.json` | Primeiro lote de traduções: perfis dos demônios novos, nomes de demônios e nomes de skills novas/Chain Effect. |
-| `traducao-lote2.json` | Segundo lote: perfis Chain Effect restantes e ajustes. |
-| `skills-duvidosas.json` | As 88 skills ainda não identificadas/traduzidas (índices 1080–1179). |
-| `build_final_v2.py` | Gerador da v2 (tradução no slot exato sobre as tabelas inglesas do mod; passou em jogo, mas os textos nativos voltavam ao inglês). Mantido como referência histórica. |
-| `build_final_v3.py` | Gerador da v3 atual (mescla sobre as tabelas oficiais pt). |
-| `final-v3/build-info-v3.json` | Metadados da geração v3: quais entradas usaram slot exato e quais usaram comprimento livre, por tabela. As tabelas binárias geradas não são versionadas. |
+| `traducao-lote1.json` / `traducao-lote2.json` | Primeiros lotes: 66 perfis, nomes de demônios e de skills (v3). |
+| `traducao-skills-v4.json` | 156 nomes de skills traduzidos na v4. |
+| `traducoes-v6/` | Traduções da leva final (v6): 263 perfis em 6 lotes, 215 nomes de skills, 371 descrições, loading e jardim. |
+| `skills-duvidosas.json` | As 88 skills que na v3 ainda não estavam identificadas (índices 1080–1179); foram resolvidas na leva final e o arquivo fica como registro. |
+| `build_final_v2.py` | Gerador da v2 (slot exato sobre as tabelas inglesas do mod). Referência histórica. |
+| `build_final_v3.py` … `build_final_v7.py` | Cadeia de geração atual: v3 mescla sobre o pt oficial; v4 fecha o buraco de nomes/skills/perfis; v5 adiciona raças e itens; v6 traduz o restante (21 tabelas); v7 corrige os FName das entradas anexadas. |
+| `final-v3/` … `final-v7/` | Só os `build-info-vX.json` (metadados de cada geração). As tabelas binárias geradas não são versionadas. |
 | `comando-teste.txt` | Comando de empacotamento com o UnrealPak, com placeholders genéricos. |
 
 ## Contribuindo
 
-Correções de tradução, identificação das skills duvidosas e tradução de
-novas tabelas são bem-vindas:
+Correções de tradução e atualização para novas versões do mod são
+bem-vindas:
 
 - Achou um erro ou tem uma sugestão? Abra uma **issue** descrevendo o
   texto atual, onde ele aparece no jogo e a sugestão.
@@ -246,8 +292,9 @@ novas tabelas são bem-vindas:
 
 - *Shin Megami Tensei V: Vengeance*, seus textos e a tradução oficial
   para português são propriedade da **Atlus** / **SEGA**.
-- O mod **Demon and Skill Expansion** e seus textos originais são do
-  **autor do mod**.
+- O mod **Demons expansion pack** (Demon and Skill Expansion) e seus
+  textos originais são de **CC Sims**:
+  https://gamebanana.com/mods/528162
 - Esta é uma **tradução de fã, sem fins lucrativos e sem afiliação**
   com a Atlus, a SEGA ou o autor do mod. O repositório não distribui o
   jogo nem o mod — apenas os textos traduzidos, os scripts de mescla e a

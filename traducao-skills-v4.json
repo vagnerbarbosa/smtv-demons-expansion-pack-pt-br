@@ -1,0 +1,632 @@
+{
+ "SkillName": {
+  "1": {
+   "en": "Ruin and Grace",
+   "pt": "Ruína e Graça"
+  },
+  "14": {
+   "en": "Peach of Immortality",
+   "pt": "Pêssego da Imortalidade"
+  },
+  "140": {
+   "en": "Black Lullaby",
+   "pt": "Canção de Ninar Negra"
+  },
+  "16": {
+   "en": "Light Devourer",
+   "pt": "Devorador de Luz"
+  },
+  "18": {
+   "en": "Queen Bufula",
+   "pt": "Rainha Bufula"
+  },
+  "20": {
+   "en": "Mantra",
+   "pt": "Mantra"
+  },
+  "240": {
+   "en": "Temptation",
+   "pt": "Tentação"
+  },
+  "29": {
+   "en": "Niflheim",
+   "pt": "Niflheim"
+  },
+  "3": {
+   "en": "Wrathful Flame",
+   "pt": "Chama Furiosa"
+  },
+  "31": {
+   "en": "Prominence",
+   "pt": "Proeminência"
+  },
+  "33": {
+   "en": "Blossoming Cyclone",
+   "pt": "Ciclone Florescente"
+  },
+  "35": {
+   "en": "Ratnamaru",
+   "pt": "Ratnamaru"
+  },
+  "374": {
+   "en": "Trickster",
+   "pt": "Trapaceiro"
+  },
+  "375": {
+   "en": "Morning Star",
+   "pt": "Estrela d'Alva"
+  },
+  "376": {
+   "en": "Great Trunk",
+   "pt": "Grande Tronco"
+  },
+  "390": {
+   "en": "Violent Slash",
+   "pt": "Corte Violento"
+  },
+  "432": {
+   "en": "Epitome of Carnage",
+   "pt": "Epítome da Carnificina"
+  },
+  "44": {
+   "en": "Ruthless Death Gale",
+   "pt": "Vendaval Mortal Implacável"
+  },
+  "444": {
+   "en": "Radiant Mantra",
+   "pt": "Mantra Radiante"
+  },
+  "445": {
+   "en": "Might of Dawn",
+   "pt": "Poder da Aurora"
+  },
+  "452": {
+   "en": "Supreme Might",
+   "pt": "Poder Supremo"
+  },
+  "453": {
+   "en": "Rasa",
+   "pt": "Rasa"
+  },
+  "454": {
+   "en": "Sweet Temptation",
+   "pt": "Doce Tentação"
+  },
+  "455": {
+   "en": "Goddess's Prank",
+   "pt": "Travessura da Deusa"
+  },
+  "456": {
+   "en": "Pure Holy Fire",
+   "pt": "Fogo Sagrado Puro"
+  },
+  "457": {
+   "en": "Eternal Order",
+   "pt": "Ordem Eterna"
+  },
+  "458": {
+   "en": "War Goddess",
+   "pt": "Deusa da Guerra"
+  },
+  "459": {
+   "en": "Master of Hell",
+   "pt": "Mestre do Inferno"
+  },
+  "46": {
+   "en": "Lord Astaroth",
+   "pt": "Lorde Astaroth"
+  },
+  "460": {
+   "en": "Illusionary World",
+   "pt": "Mundo Ilusório"
+  },
+  "461": {
+   "en": "Serpent Saber Lightning",
+   "pt": "Relâmpago da Espada Serpente"
+  },
+  "462": {
+   "en": "Black Beckoning",
+   "pt": "Chamado Negro"
+  },
+  "465": {
+   "en": "Forbidden Fruit",
+   "pt": "Fruto Proibido"
+  },
+  "466": {
+   "en": "Lord of Clouds",
+   "pt": "Senhor das Nuvens"
+  },
+  "472": {
+   "en": "Grace of Mother",
+   "pt": "Graça da Mãe"
+  },
+  "475": {
+   "en": "Lady of the Lake",
+   "pt": "Dama do Lago"
+  },
+  "48": {
+   "en": "Vanity",
+   "pt": "Vaidade"
+  },
+  "481": {
+   "en": "God of Light",
+   "pt": "Deus da Luz"
+  },
+  "482": {
+   "en": "Tempest of the Lord of Hosts",
+   "pt": "Tempestade do Senhor dos Exércitos"
+  },
+  "483": {
+   "en": "Flame of the Sovereign",
+   "pt": "Chama do Soberano"
+  },
+  "484": {
+   "en": "Thunder of the Almighty",
+   "pt": "Trovão do Todo-Poderoso"
+  },
+  "485": {
+   "en": "Grace of the Olive ",
+   "pt": "Graça da Oliveira"
+  },
+  "486": {
+   "en": "Terror of London",
+   "pt": "Terror de Londres"
+  },
+  "487": {
+   "en": "Enma's Judgement",
+   "pt": "Julgamento de Enma"
+  },
+  "5": {
+   "en": "Path of Prominence",
+   "pt": "Caminho da Proeminência"
+  },
+  "50": {
+   "en": "Accursed Lightning",
+   "pt": "Relâmpago Amaldiçoado"
+  },
+  "511": {
+   "en": "Dark Survivor",
+   "pt": "Sobrevivente da Escuridão"
+  },
+  "512": {
+   "en": "Light Survivor",
+   "pt": "Sobrevivente da Luz"
+  },
+  "513": {
+   "en": "Diwali",
+   "pt": "Diwali"
+  },
+  "514": {
+   "en": "Almighty Survivor",
+   "pt": "Sobrevivente Todo-Poderoso"
+  },
+  "515": {
+   "en": "Great Trunk",
+   "pt": "Grande Tronco"
+  },
+  "516": {
+   "en": "Fire Debuff",
+   "pt": "Enfraquecimento de Fogo"
+  },
+  "517": {
+   "en": "Azure Demon Dog",
+   "pt": "Cão Demônio Azul"
+  },
+  "518": {
+   "en": "Bhagavad Gita",
+   "pt": "Bhagavad Gita"
+  },
+  "519": {
+   "en": "Electric Debuff",
+   "pt": "Enfraquecimento Elétrico"
+  },
+  "521": {
+   "en": "Call to Helheim",
+   "pt": "Chamado a Helheim"
+  },
+  "522": {
+   "en": "Ice Debuff",
+   "pt": "Enfraquecimento de Gelo"
+  },
+  "523": {
+   "en": "Force Debuff",
+   "pt": "Enfraquecimento de Vento"
+  },
+  "524": {
+   "en": "God of Ubiquity",
+   "pt": "Deus da Ubiquidade"
+  },
+  "525": {
+   "en": "Noblewoman Aid",
+   "pt": "Auxílio da Nobre"
+  },
+  "526": {
+   "en": "Raidou the Eternal",
+   "pt": "Raidou, o Eterno"
+  },
+  "527": {
+   "en": "Raidou Kuzunoha the XIV",
+   "pt": "Raidou Kuzunoha XIV"
+  },
+  "528": {
+   "en": "Phys Survivor",
+   "pt": "Sobrevivente Físico"
+  },
+  "712": {
+   "en": "Sword of Hallel",
+   "pt": "Espada de Hallel"
+  },
+  "713": {
+   "en": "Miracle of Fatima",
+   "pt": "Milagre de Fátima"
+  },
+  "714": {
+   "en": "Heal Survivor",
+   "pt": "Sobrevivente da Cura"
+  },
+  "715": {
+   "en": "Lunar Awakening",
+   "pt": "Despertar Lunar"
+  },
+  "716": {
+   "en": "Yomotsu Okami",
+   "pt": "Yomotsu Okami"
+  },
+  "717": {
+   "en": "Loyal God of War",
+   "pt": "Deus da Guerra Leal"
+  },
+  "718": {
+   "en": "Dragon of Defense",
+   "pt": "Dragão da Defesa"
+  },
+  "720": {
+   "en": "Madam White Snake",
+   "pt": "Madame Serpente Branca"
+  },
+  "721": {
+   "en": "Yin Yang Cycle",
+   "pt": "Ciclo Yin Yang"
+  },
+  "722": {
+   "en": "Null Light-Dark",
+   "pt": "Anula Luz-Escuridão"
+  },
+  "723": {
+   "en": "Fecund Womb",
+   "pt": "Útero Fecundo"
+  },
+  "724": {
+   "en": "Pagan Allure",
+   "pt": "Atração Pagã"
+  },
+  "725": {
+   "en": "Three Faces Six Arms",
+   "pt": "Três Faces, Seis Braços"
+  },
+  "726": {
+   "en": "Duke of Hell",
+   "pt": "Duque do Inferno"
+  },
+  "727": {
+   "en": "Guardian Deity's Aid",
+   "pt": "Auxílio da Divindade Guardiã"
+  },
+  "728": {
+   "en": "Power of Black Forest",
+   "pt": "Poder da Floresta Negra"
+  },
+  "729": {
+   "en": "Elec Avatar",
+   "pt": "Avatar Elétrico"
+  },
+  "730": {
+   "en": "Ice Avatar",
+   "pt": "Avatar de Gelo"
+  },
+  "731": {
+   "en": "Fire Avatar",
+   "pt": "Avatar de Fogo"
+  },
+  "732": {
+   "en": "Force Avatar",
+   "pt": "Avatar de Vento"
+  },
+  "733": {
+   "en": "Light Avatar",
+   "pt": "Avatar de Luz"
+  },
+  "734": {
+   "en": "Dark Avatar",
+   "pt": "Avatar da Escuridão"
+  },
+  "735": {
+   "en": "Almighty Avatar",
+   "pt": "Avatar Todo-Poderoso"
+  },
+  "736": {
+   "en": "Phys Avatar",
+   "pt": "Avatar Físico"
+  },
+  "737": {
+   "en": "Everything Evil",
+   "pt": "Todo o Mal"
+  },
+  "738": {
+   "en": "Eternize",
+   "pt": "Eternizar"
+  },
+  "739": {
+   "en": "Kangiten's Mystery",
+   "pt": "Mistério de Kangiten"
+  },
+  "740": {
+   "en": "Ome Acatl",
+   "pt": "Ome Acatl"
+  },
+  "741": {
+   "en": "Ce Acatl",
+   "pt": "Ce Acatl"
+  },
+  "742": {
+   "en": "Wukong",
+   "pt": "Wukong"
+  },
+  "743": {
+   "en": "Flag of Salvation",
+   "pt": "Bandeira da Salvação"
+  },
+  "744": {
+   "en": "Power of the Three Jewels",
+   "pt": "Poder das Três Joias"
+  },
+  "745": {
+   "en": "Great Idea",
+   "pt": "Grande Ideia"
+  },
+  "746": {
+   "en": "Oratorio",
+   "pt": "Oratório"
+  },
+  "747": {
+   "en": "Country Maker",
+   "pt": "Criador de Países"
+  },
+  "748": {
+   "en": "Victory Cry",
+   "pt": "Grito da Vitória"
+  },
+  "749": {
+   "en": "Ali Dance",
+   "pt": "Dança Ali"
+  },
+  "750": {
+   "en": "Bolstering Force",
+   "pt": "Força Fortalecedora"
+  },
+  "751": {
+   "en": "Tempestuous Malice",
+   "pt": "Malícia Tempestuosa"
+  },
+  "752": {
+   "en": "Allure of Wisdom",
+   "pt": "Atração da Sabedoria"
+  },
+  "753": {
+   "en": "The First Drop",
+   "pt": "A Primeira Gota"
+  },
+  "754": {
+   "en": "Heavenly Valor",
+   "pt": "Valor Celestial"
+  },
+  "755": {
+   "en": "Wretched Blow",
+   "pt": "Golpe Miserável"
+  },
+  "756": {
+   "en": "Madama Stomp",
+   "pt": "Pisão da Madama"
+  },
+  "757": {
+   "en": "Son's Oath",
+   "pt": "Juramento do Filho"
+  },
+  "758": {
+   "en": "Never Yield",
+   "pt": "Nunca Ceder"
+  },
+  "759": {
+   "en": "Salvation's Melody",
+   "pt": "Melodia da Salvação"
+  },
+  "760": {
+   "en": "Between Heaven & Earth",
+   "pt": "Entre o Céu e a Terra"
+  },
+  "761": {
+   "en": "Do Me A Favor",
+   "pt": "Faça-me um Favor"
+  },
+  "762": {
+   "en": "Nirvana",
+   "pt": "Nirvana"
+  },
+  "763": {
+   "en": "Killer Impulse",
+   "pt": "Impulso Assassino"
+  },
+  "764": {
+   "en": "The Great Darkness",
+   "pt": "A Grande Escuridão"
+  },
+  "765": {
+   "en": "Awakened Power",
+   "pt": "Poder Despertado"
+  },
+  "767": {
+   "en": "Thunder God's Fighting Spirit",
+   "pt": "Espírito de Luta do Deus do Trovão"
+  },
+  "768": {
+   "en": "Positive Thoughts",
+   "pt": "Pensamentos Positivos"
+  },
+  "769": {
+   "en": "Brahma Sutra",
+   "pt": "Brahma Sutra"
+  },
+  "770": {
+   "en": "Goddess of Slaughter",
+   "pt": "Deusa do Massacre"
+  },
+  "771": {
+   "en": "Superior Power",
+   "pt": "Poder Superior"
+  },
+  "772": {
+   "en": "Primordial Divide",
+   "pt": "Divisão Primordial"
+  },
+  "773": {
+   "en": "Twilight Inferno",
+   "pt": "Inferno do Crepúsculo"
+  },
+  "774": {
+   "en": "The Lethal Elevator",
+   "pt": "O Elevador Letal"
+  },
+  "775": {
+   "en": "Hope's Awakening",
+   "pt": "Despertar da Esperança"
+  },
+  "776": {
+   "en": "Ever-Present Warmth",
+   "pt": "Calor Sempre Presente"
+  },
+  "777": {
+   "en": "Samudra Manthan",
+   "pt": "Samudra Manthan"
+  },
+  "778": {
+   "en": "Sins of Sodom",
+   "pt": "Pecados de Sodoma"
+  },
+  "779": {
+   "en": "Dragon Chief",
+   "pt": "Chefe Dragão"
+  },
+  "780": {
+   "en": "Poison Dragon's Sympathy",
+   "pt": "Simpatia do Dragão Venenoso"
+  },
+  "781": {
+   "en": "Hero-Killing Venom",
+   "pt": "Veneno Mata-Heróis"
+  },
+  "782": {
+   "en": "God's Malice",
+   "pt": "Malícia de Deus"
+  },
+  "783": {
+   "en": "Hell's Ministry",
+   "pt": "Ministério do Inferno"
+  },
+  "784": {
+   "en": "Centurion",
+   "pt": "Centurião"
+  },
+  "785": {
+   "en": "Dreamfest",
+   "pt": "Festa dos Sonhos"
+  },
+  "786": {
+   "en": "Storm Sculpture",
+   "pt": "Escultura da Tempestade"
+  },
+  "787": {
+   "en": "Unknown Predator",
+   "pt": "Predador Desconhecido"
+  },
+  "788": {
+   "en": "Soul Offered to God",
+   "pt": "Alma Oferecida a Deus"
+  },
+  "789": {
+   "en": "Shekinah Glory",
+   "pt": "Glória da Shekinah"
+  },
+  "791": {
+   "en": "Smirk",
+   "pt": "Sorriso"
+  },
+  "792": {
+   "en": "Heated Bloodline",
+   "pt": "Linhagem Aquecida"
+  },
+  "826": {
+   "en": "Temptation",
+   "pt": "Tentação"
+  },
+  "827": {
+   "en": "Halahala",
+   "pt": "Halahala"
+  },
+  "828": {
+   "en": "Flames of Gomorrah",
+   "pt": "Chamas de Gomorra"
+  },
+  "833": {
+   "en": "Ruler of the Skies",
+   "pt": "Governante dos Céus"
+  },
+  "834": {
+   "en": "Avatar",
+   "pt": "Avatar"
+  },
+  "845": {
+   "en": "Brahmastra",
+   "pt": "Brahmastra"
+  },
+  "846": {
+   "en": "Dream Raga",
+   "pt": "Raga dos Sonhos"
+  },
+  "859": {
+   "en": "Tathlum Strike",
+   "pt": "Golpe Tathlum"
+  },
+  "875": {
+   "en": "Armageddon",
+   "pt": "Armagedom"
+  },
+  "876": {
+   "en": "Scarlet Havoc",
+   "pt": "Devastação Escarlate"
+  },
+  "889": {
+   "en": "Dragon Blade",
+   "pt": "Lâmina do Dragão"
+  },
+  "931": {
+   "en": "Shakti",
+   "pt": "Shakti"
+  },
+  "946": {
+   "en": "Cadenza",
+   "pt": "Cadenza"
+  },
+  "947": {
+   "en": "Virtuous Prosperity",
+   "pt": "Prosperidade Virtuosa"
+  },
+  "948": {
+   "en": "Showtime",
+   "pt": "Showtime"
+  }
+ },
+ "_meta": {
+  "data": "2026-12-27",
+  "descricao": "Traduções pt-BR dos 156 nomes de skill mod-only (índices 0-949, NOT USED na oficial pt) injetados na v4. Terminologia oficial quando há equivalente na tabela pt (ex.: 375 Morning Star = Estrela d'Alva, como no índice 348); nomes próprios/estrangeiros consagrados mantidos."
+ }
+}

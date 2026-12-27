@@ -1,0 +1,2 @@
+cd D:\vagner\Downloads\UnrealPak
+.\UnrealPak.exe "D:\Steam\steamapps\common\SMT5V\Project\Content\Paks\~mods\zzDemonExpansion.pt-br_P.pak" -create="D:\vagner\Downloads\UnrealPak\teste-response.txt"

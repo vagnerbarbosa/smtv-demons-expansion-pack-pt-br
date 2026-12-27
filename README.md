@@ -279,12 +279,19 @@ Detalhes que fazem isso funcionar:
 
 ## Instalação (para quem só quer jogar)
 
+**Baixe o pak pronto na página de
+[Releases](https://github.com/vagnerbarbosa/smtv-demons-expansion-pack-pt-br/releases)**
+deste repositório — o arquivo é o `zzDemonExpansion.pt-br_P.pak`
+(~6 MB), validado em jogo. As notas de cada release trazem tamanho e
+hashes (MD5/SHA-256) para conferência; as da v1.0.0 estão em
+[`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md).
+
 Pré-requisitos:
 
 1. *Shin Megami Tensei V: Vengeance* instalado (PC/Steam), com o idioma
    do jogo em **português**.
-2. O mod **Demon and Skill Expansion** instalado e funcionando — ou
-   seja, o `Demon Expansion.pak` já presente na pasta de mods do jogo.
+2. O mod **Demon and Skill Expansion** (Sp014) instalado e funcionando —
+   ou seja, o `Demon Expansion.pak` já presente na pasta de mods do jogo.
 
 Com o pak filho em mãos, a instalação é só copiar um arquivo:
 
@@ -297,12 +304,11 @@ Com o pak filho em mãos, a instalação é só copiar um arquivo:
 Para remover a tradução, basta apagar o `zzDemonExpansion.pt-br_P.pak`
 da pasta `~mods`. Nada do jogo ou do mod é alterado.
 
-> **Aviso honesto:** este repositório versiona as **fontes** da tradução
-> (textos, scripts e documentação), não o pak pronto — os binários são
-> derivados de arquivos do jogo e do mod, então não ficam no repo.
-> Quem quiser usar a tradução hoje precisa gerar o pak seguindo a seção
-> seguinte. Se um dia houver uma release com o pak pronto, ela será
-> publicada aqui no GitHub.
+> **Nota:** o pak pronto fica **só como asset da release**, não no
+> código do repositório — os binários são derivados de arquivos do jogo
+> e do mod. O repo versiona as **fontes** da tradução (textos, scripts e
+> documentação); quem preferir pode gerar o pak seguindo a seção
+> seguinte.
 
 ## Como gerar o pak a partir das fontes
 

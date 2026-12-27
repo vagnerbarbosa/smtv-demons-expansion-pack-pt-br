@@ -20,6 +20,7 @@ para *Shin Megami Tensei V: Vengeance* (SMT5V), na versão de PC
 - [O que não está traduzido / fora de escopo](#o-que-não-está-traduzido--fora-de-escopo)
 - [Compatibilidade: conflito com o guest.pak](#compatibilidade-conflito-com-o-guestpak)
 - [Auditoria dos demônios novos (v8)](#auditoria-dos-demônios-novos-v8)
+- [Correção de overflow dos perfis (v9/v10)](#correção-de-overflow-dos-perfis-v9v10)
 - [Versão antiga do mod](#versão-antiga-do-mod)
 - [Como funciona](#como-funciona)
 - [Instalação (para quem só quer jogar)](#instalação-para-quem-só-quer-jogar)
@@ -59,11 +60,13 @@ foi usada como referência de consulta para termos ambíguos.
 
 ## O que está traduzido
 
-Estado atual: **v8, tradução completa das 21 tabelas com buraco,
+Estado atual: **v10, tradução completa das 21 tabelas com buraco,
 validada em jogo** (o jogo abre, o save carrega e os textos novos
 exibem em português), com correções de lore aplicadas após a auditoria
 dos demônios novos contra a Megami Tensei Wiki (veja
-[Auditoria dos demônios novos](#auditoria-dos-demônios-novos-v8)).
+[Auditoria dos demônios novos](#auditoria-dos-demônios-novos-v8)) e
+com a quebra de linha dos perfis do compêndio corrigida (veja
+[Correção de overflow dos perfis](#correção-de-overflow-dos-perfis-v9v10)).
 
 | Tabela | O que foi traduzido |
 | --- | --- |
@@ -161,14 +164,60 @@ prefixo "Chain Effect:" em vários perfis é mecânica do mod e foi
 mantido (traduzido como "Efeito em Cadeia:").
 
 
+## Correção de overflow dos perfis (v9/v10)
+
+Em jogo, os perfis traduzidos do compêndio vazavam para fora da caixa
+de "História" — o parágrafo inteiro numa linha só, cortado na borda da
+tela (ex.: Jack the Ripper, Remiel, Hathor, Sedna). A causa: **a caixa
+do compêndio não quebra linha sozinha**; ela depende das quebras
+explícitas (`\n`) do texto. Nos 314 perfis do pt oficial, todos têm
+`\n` explícito e linhas de até 40 caracteres (99% com até 34). As
+nossas traduções tinham parágrafos inteiros numa linha só, a maior com
+660 caracteres.
+
+- **v9** ([`build_final_v9.py`](build_final_v9.py)): todo segmento
+  acima de 40 caracteres (o máximo do pt oficial) foi requebrado em
+  linhas de até 34, sem mudar o texto além das quebras e dos espaços
+  junto a elas. **258 perfis** corrigidos na Sp014 e **126** na versão
+  antiga (gerando a `final-antiga-v2/`). Só a `DevilProfile` muda.
+- **v10** ([`build_final_v10.py`](build_final_v10.py)): a v9 ficou 99%
+  certa em jogo, mas alguns perfis ainda escapavam pouca coisa — a
+  fonte é proporcional, então contar caracteres não basta (linha com
+  letras largas escapa mesmo curta). A v10 requebra cada parágrafo dos
+  perfis traduzidos por **largura real medida** (métricas de fonte,
+  em em), com teto de **17,6 em e no máximo 34 caracteres** por linha
+  — margem abaixo da menor largura que escapou em jogo. **157 perfis**
+  ajustados na Sp014 e **51** na versão antiga (gerando a
+  `final-antiga-v3/`, que é a build atual da antiga e substitui a
+  `final-antiga/` e a `final-antiga-v2/`). Validada em jogo.
+- Perfis nativos não foram tocados: ficam byte a byte como a Atlus os
+  fez — inclusive o do **Koppa Tengu**, que escapa da caixa até no
+  português oficial.
+- As outras tabelas de texto longo foram conferidas e não precisaram
+  de correção: `SkillHelpMess`/`ItemHelpMess` não usam `\n` nem no
+  oficial (a UI delas quebra sozinha) e `LoadingMess`/`GardenSpeech`
+  já estavam dentro do padrão oficial.
+
+Metadados de cada geração em
+[`final-v9/build-info-v9.json`](final-v9/build-info-v9.json),
+[`final-v10/build-info-v10.json`](final-v10/build-info-v10.json),
+[`final-antiga-v2/build-info-antiga-v2.json`](final-antiga-v2/build-info-antiga-v2.json)
+e
+[`final-antiga-v3/build-info-antiga-v3.json`](final-antiga-v3/build-info-antiga-v3.json).
+
 ## Versão antiga do mod
 
 Além da tradução da versão atual (Sp014), este repositório também
 traz a tradução completa para uma **versão antiga do mod** (pak de
 ~1,15 GB, de 2025-03-09), gerada por
 [`build_final_antiga.py`](build_final_antiga.py) a partir de
-[`traducoes-antiga.json`](traducoes-antiga.json), com metadados em
-[`final-antiga/build-info-antiga.json`](final-antiga/build-info-antiga.json)
+[`traducoes-antiga.json`](traducoes-antiga.json) — e depois passou
+pelas mesmas correções de overflow da Sp014: a build atual da antiga
+é a **`final-antiga-v3/`** (metadados em
+[`final-antiga-v3/build-info-antiga-v3.json`](final-antiga-v3/build-info-antiga-v3.json)),
+que substitui a `final-antiga/` original e a `final-antiga-v2/`
+intermediária; veja
+[Correção de overflow dos perfis](#correção-de-overflow-dos-perfis-v9v10)
 e o inventário de conteúdo em
 [`inventario-versao-antiga.md`](inventario-versao-antiga.md).
 
@@ -263,7 +312,7 @@ Você vai precisar de:
 - **UnrealPak** — para empacotar as tabelas geradas no pak filho.
 - **Python 3** — para rodar os scripts de mescla.
 
-A geração é uma cadeia de versões (v3 → v4 → v5 → v6 → v7 → v8), cada script
+A geração é uma cadeia de versões (v3 → v4 → v5 → v6 → v7 → v8 → v9 → v10), cada script
 partindo das tabelas geradas pela versão anterior. Nenhum binário do
 jogo ou do mod está neste repositório, por serem arquivos de terceiros —
 você os extrai da sua própria instalação:
@@ -275,7 +324,7 @@ você os extrai da sua própria instalação:
 2. **Separe as tabelas em inglês do mod** (`L10N/en/...` do pak do mod)
    numa pasta `mod-en/`. Os caminhos exatos que cada script espera estão
    no cabeçalho e no corpo dele.
-3. **Rode os scripts em ordem**, gerando `final-v3/` até `final-v8/`:
+3. **Rode os scripts em ordem**, gerando `final-v3/` até `final-v10/`:
 
    ```text
    python build_final_v3.py
@@ -284,6 +333,8 @@ você os extrai da sua própria instalação:
    python build_final_v6.py
    python build_final_v7.py
    python build_final_v8.py
+   python build_final_v9.py
+   python build_final_v10.py
    ```
 
    Cada script valida a própria saída (re-extração, tamanhos, zero
@@ -292,7 +343,11 @@ você os extrai da sua própria instalação:
    índices FName das entradas anexadas (veja
    [Detalhes técnicos](#detalhes-técnicos)) — não pule ele. O v8 aplica
    as correções de lore da auditoria (`correcoes-v8.json`) sobre a v7.
-4. **Monte a estrutura do pak** com as 21 tabelas de `final-v8/`
+   O v9 e o v10 corrigem a quebra de linha dos perfis do compêndio
+   (veja [Correção de overflow dos perfis](#correção-de-overflow-dos-perfis-v9v10));
+   o v9 também gera a `final-antiga-v2/` e o v10, a
+   `final-antiga-v3/` a partir da tradução da versão antiga.
+4. **Monte a estrutura do pak** com as 21 tabelas de `final-v10/`
    (`.uexp` + `.uasset` de cada uma), respeitando os caminhos originais:
 
    ```text
@@ -367,12 +422,12 @@ com o histórico de testes em jogo, está em
 | `traducoes-v6/` | Traduções da leva final (v6): 263 perfis em 6 lotes, 215 nomes de skills, 371 descrições, loading e jardim. |
 | `skills-duvidosas.json` | As 88 skills que na v3 ainda não estavam identificadas (índices 1080–1179); foram resolvidas na leva final e o arquivo fica como registro. |
 | `build_final_v2.py` | Gerador da v2 (slot exato sobre as tabelas inglesas do mod). Referência histórica. |
-| `build_final_v3.py` … `build_final_v8.py` | Cadeia de geração atual: v3 mescla sobre o pt oficial; v4 fecha o buraco de nomes/skills/perfis; v5 adiciona raças e itens; v6 traduz o restante (21 tabelas); v7 corrige os FName das entradas anexadas; v8 aplica as correções de lore da auditoria. |
+| `build_final_v3.py` … `build_final_v10.py` | Cadeia de geração atual: v3 mescla sobre o pt oficial; v4 fecha o buraco de nomes/skills/perfis; v5 adiciona raças e itens; v6 traduz o restante (21 tabelas); v7 corrige os FName das entradas anexadas; v8 aplica as correções de lore da auditoria; v9/v10 corrigem a quebra de linha dos perfis do compêndio (overflow). |
 | `correcoes-v8.json` | Antes/depois das correções de texto da v8 (15 perfis, 5 nomes). |
 | `auditoria-155-demonios.md` / `auditoria-partes/` | Auditoria dos 290 slots mod-only contra a Megami Tensei Wiki, demônio a demônio. |
-| `final-v3/` … `final-v8/` | Só os `build-info-vX.json` (metadados de cada geração). As tabelas binárias geradas não são versionadas. |
+| `final-v3/` … `final-v10/` | Só os `build-info-vX.json` (metadados de cada geração). As tabelas binárias geradas não são versionadas. |
 | `build_final_antiga.py` / `traducoes-antiga.json` | Gerador e textos da tradução para a versão antiga do mod (134 demônios, 145 skills, 20 tabelas). |
-| `final-antiga/` | Só o `build-info-antiga.json` (metadados da geração para a versão antiga). |
+| `final-antiga/` … `final-antiga-v3/` | Só os `build-info-antiga*.json` (metadados das gerações para a versão antiga; a atual é a v3, com a correção de overflow). |
 | `inventario-versao-antiga.md` | Inventário de conteúdo da versão antiga vs. Sp014 e vs. vanilla. |
 | `holawaka-investigacao/` | Investigação do sintoma "demônio novo vira template dummy", cuja causa final foi o conflito com o `guest.pak` (veja [Compatibilidade](#compatibilidade-conflito-com-o-guestpak)). |
 | `comando-teste.txt` | Comando de empacotamento com o UnrealPak, com placeholders genéricos. |

@@ -18,8 +18,9 @@ para *Shin Megami Tensei V: Vengeance* (SMT5V), na versão de PC
 - [Motivação](#motivação)
 - [O que está traduzido](#o-que-está-traduzido)
 - [O que não está traduzido / fora de escopo](#o-que-não-está-traduzido--fora-de-escopo)
-- [Bug conhecido do mod pai](#bug-conhecido-do-mod-pai)
+- [Compatibilidade: conflito com o guest.pak](#compatibilidade-conflito-com-o-guestpak)
 - [Auditoria dos demônios novos (v8)](#auditoria-dos-demônios-novos-v8)
+- [Versão antiga do mod](#versão-antiga-do-mod)
 - [Como funciona](#como-funciona)
 - [Instalação (para quem só quer jogar)](#instalação-para-quem-só-quer-jogar)
 - [Como gerar o pak a partir das fontes](#como-gerar-o-pak-a-partir-das-fontes)
@@ -105,16 +106,23 @@ Para ser transparente sobre o escopo:
   índices, o que exigiria refazer o inventário e a mescla. A referência
   atual é a versão **Sp014** do mod.
 
-## Bug conhecido do mod pai
+## Compatibilidade: conflito com o guest.pak
 
-Num encontro específico, uma **Holawaka** aparece exibindo o nome
-"Jack Frost" e não é recrutável. Isso **já acontece só com o mod
-original em português, sem esta tradução**: no jogo sem mod, quem vem
-naquele encontro é o Mokoi, com nome certo — ou seja, ela nem deveria
-aparecer ali. É comportamento do mod pai num idioma sem suporte
-oficial, não uma regressão da tradução (relatos parecidos existem para
-outros idiomas na página do mod). O registro técnico completo está em
-[`FORMATO-E-REINJECAO.md`](FORMATO-E-REINJECAO.md).
+> **Aviso:** o **`guest.pak`** (outro mod) **conflita com o Demon
+> Expansion** e derruba demônios novos para um template dummy em
+> batalha: a **Holawaka** e a **Daphne**, por exemplo, aparecem com
+> raça Divindade, nível 1, HP 48, nome exibido "Jack Frost" e sem
+> opção de recrutamento — mesmo com o modelo correto. Não é defeito
+> do mod pai nem desta tradução: ao remover o `guest.pak`, os
+> encontros voltam ao normal (confirmado em jogo em 2026-12-27).
+> Se um demônio novo aparecer assim, o primeiro passo é testar sem
+> outros mods na pasta `~mods`.
+
+A investigação completa do sintoma — que eliminou, com evidência,
+nome, espaçamento, hash, label, idioma e tabela de encontro como
+causa, e por isso apontou para um fator externo aos dados do mod —
+está em [`holawaka-investigacao/RELATORIO.md`](holawaka-investigacao/RELATORIO.md),
+com relatórios de apoio na mesma pasta.
 
 ## Auditoria dos demônios novos (v8)
 
@@ -148,10 +156,56 @@ wiki, antes/depois em [`correcoes-v8.json`](correcoes-v8.json)):
 O que ficou **sem corrigir, de propósito**: demônios sem perfil no mod
 (Sheeva — criação do mod, sem canon —, Marici, Samyaza, Sobek, Kaiming
 Shou, Pixie A, Angel) e perfis "???" (Lost Name, Tadano Hitonari)
-continuam como o mod os fez; inventar lore não é papel da tradução. A
-divergência de raça da Holawaka e o prefixo "Chain Effect:" em vários
-perfis também são comportamento do mod pai e foram mantidos.
+continuam como o mod os fez; inventar lore não é papel da tradução. O
+prefixo "Chain Effect:" em vários perfis é mecânica do mod e foi
+mantido (traduzido como "Efeito em Cadeia:").
 
+
+## Versão antiga do mod
+
+Além da tradução da versão atual (Sp014), este repositório também
+traz a tradução completa para uma **versão antiga do mod** (pak de
+~1,15 GB, de 2025-03-09), gerada por
+[`build_final_antiga.py`](build_final_antiga.py) a partir de
+[`traducoes-antiga.json`](traducoes-antiga.json), com metadados em
+[`final-antiga/build-info-antiga.json`](final-antiga/build-info-antiga.json)
+e o inventário de conteúdo em
+[`inventario-versao-antiga.md`](inventario-versao-antiga.md).
+
+Essa versão já é um mod substancial, não um vanilla disfarçado:
+
+- **134 demônios novos** (131 nomes únicos) — Dante, Bayonetta,
+  Raidou, Krishna, Cthulhu, Izanami, Helel, Tao, Yoko, Ren, Makoto,
+  Shiva, Vishnu, Metatron, Elizabeth, Margaret, os heróis de
+  SMT I/II etc. O bloco de 156 demônios que a Sp014 adicionou depois
+  (índices ~958–1134, onde moram Holawaka e Daphne) não existe nela.
+- **145 skills novas** dentro das 950 entradas da tabela vanilla
+  (Morning Star, Mantra, Niflheim, Armageddon, Showtime…), sem a
+  expansão anexada de 1.050 entradas da Sp014.
+- **Encontros alterados de verdade**: 26 demônios novos como símbolo
+  no mapa e 32 em parties de batalha.
+- 6 das 7 raças novas (só falta Ceifador/Reaper), 8 essências e as
+  13 tabelas de falas de jardim. Sem Chain Effects e sem a maioria
+  dos textos de loading novos.
+
+A tradução da antiga reaproveita a v8 com recortes, em **20 tabelas**
+(sem `ItemHelpMess`, que a antiga não tem):
+
+- Só os 134 demônios dela são injetados; o bloco 958+ fica
+  `NOT USED`, como na antiga. As correções de lore da v8 que caem
+  nessa versão (Helel etc.) foram mantidas.
+- Skills só nos índices 0–949, sem entradas anexadas; 18 nomes e 61
+  descrições que diferem da Sp014 foram traduzidos novos.
+- As essências têm donos diferentes nessa versão: **Essência de
+  Dante**, **de Tiamat** e **de Helel** (na Sp014, os mesmos slots
+  são de Huangdi, Albion e Pangu).
+- Dois slots têm dono diferente da Sp014: **Yu Narukami** (420) e
+  **Gorgon** (545), já corrigidos.
+- Os 36 perfis nativos que a v8 sobrescreve com Chain Effect voltam
+  ao português oficial — zero "Efeito em Cadeia" nessa build.
+
+Para usar, o pak pai em `~mods` precisa ser o da **versão antiga**;
+o filho gerado para ela não faz sentido sobre a Sp014, e vice-versa.
 
 ## Como funciona
 
@@ -317,6 +371,10 @@ com o histórico de testes em jogo, está em
 | `correcoes-v8.json` | Antes/depois das correções de texto da v8 (15 perfis, 5 nomes). |
 | `auditoria-155-demonios.md` / `auditoria-partes/` | Auditoria dos 290 slots mod-only contra a Megami Tensei Wiki, demônio a demônio. |
 | `final-v3/` … `final-v8/` | Só os `build-info-vX.json` (metadados de cada geração). As tabelas binárias geradas não são versionadas. |
+| `build_final_antiga.py` / `traducoes-antiga.json` | Gerador e textos da tradução para a versão antiga do mod (134 demônios, 145 skills, 20 tabelas). |
+| `final-antiga/` | Só o `build-info-antiga.json` (metadados da geração para a versão antiga). |
+| `inventario-versao-antiga.md` | Inventário de conteúdo da versão antiga vs. Sp014 e vs. vanilla. |
+| `holawaka-investigacao/` | Investigação do sintoma "demônio novo vira template dummy", cuja causa final foi o conflito com o `guest.pak` (veja [Compatibilidade](#compatibilidade-conflito-com-o-guestpak)). |
 | `comando-teste.txt` | Comando de empacotamento com o UnrealPak, com placeholders genéricos. |
 
 ## Contribuindo

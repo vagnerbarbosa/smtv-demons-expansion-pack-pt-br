@@ -1,0 +1,796 @@
+{
+ "SkillHelpMess": {
+  "951": {
+   "en": "(Unique) 250 Power <skill_elm 0> attack to <skill_tgt>, Pierce and always lands Critical hits.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 250 de poder contra <skill_tgt>, trespassa e sempre realiza acertos críticos."
+  },
+  "962": {
+   "en": "(Unique) <skill_minhit> 50 Power <skill_elm 0> attacks to <skill_tgt>. High chance of inflicting <skill_bst 0> to <skill_tgt>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>. Chance alta de causar <skill_bst 0> a <skill_tgt>."
+  },
+  "963": {
+   "en": "(Unique) 150 Power <skill_elm 0> attack to <skill_tgt>, Pierces. Decreases the Fire/Light Affinity of the target by 1 level for once.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 150 de poder contra <skill_tgt>, trespassa. Reduz a afinidade do alvo a Fogo/Luz em 1 nível uma vez."
+  },
+  "964": {
+   "en": "100 Power Light attack to all foes, chance of instakill when striking weakness.",
+   "pt": "Ataque de Luz de 100 de poder contra todos os inimigos, chance de morte instantânea ao atingir a fraqueza."
+  },
+  "965": {
+   "en": "(Unique) 200 Power <skill_elm 0> attack to <skill_tgt>, Pierce. Decreases damage to all allies until the next turn.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>, trespassa. Reduz o dano a todos os aliados até o próximo turno."
+  },
+  "966": {
+   "en": "Decreases damage to all allies until the next turn.",
+   "pt": "Reduz o dano a todos os aliados até o próximo turno."
+  },
+  "967": {
+   "en": "(Unique) <skill_maxhit> 20 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "(Único) <skill_maxhit> ataques de <skill_elm 0> de 20 de poder contra <skill_tgt>."
+  },
+  "968": {
+   "en": "(Unique) Slight MP recovery to <skill_tgt> and raises Attack to the max for 3 turns. Cures status ailments for <skill_tgt>.",
+   "pt": "(Único) Recuperação pequena de PM para <skill_tgt> e aumenta o ataque ao máximo por 3 turnos. Cura enfermidades de <skill_tgt>."
+  },
+  "969": {
+   "en": "(Unique) Raises all stats of <skill_tgt> by 1 rank for 3 turns. All skills of target will not cost MP for once in this turn.",
+   "pt": "(Único) Aumenta todos os atributos de <skill_tgt> em 1 grau por 3 turnos. Todas as habilidades do alvo não custarão PM uma vez neste turno."
+  },
+  "970": {
+   "en": "(Unique) 200 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity and Pierces through. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>. Ignora afinidades e trespassa. Chance de causar <skill_bst 0>."
+  },
+  "971": {
+   "en": "(Unique) Consume all remaining Press Turn Icons. Adds 1 Press Turn Icon at the start of user's next turn.",
+   "pt": "(Único) Consome todos os ícones de pressão de turno restantes. Adiciona 1 ícone de pressão de turno no início do próximo turno do usuário."
+  },
+  "972": {
+   "en": "(Unique) Slight HP recovery, revive and remove all ailments for all allies (stock included).",
+   "pt": "(Único) Recuperação pequena de PV, revive e remove todas as enfermidades de todos os aliados (incluindo estoque)."
+  },
+  "973": {
+   "en": "(Unique) Removes buffs on <skill_tgt> and lowers all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Remove benesses de <skill_tgt> e reduz todos os atributos em 1 grau por 3 turnos."
+  },
+  "974": {
+   "en": "(Unique) 150 Power <skill_elm 0> attack to <skill_tgt>. When the attack is successful, inflict 8 weak attacks on random foes. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 150 de poder contra <skill_tgt>. Quando o ataque for bem-sucedido, causa 8 ataques fracos a inimigos aleatórios. Chance de causar <skill_bst 0>."
+  },
+  "975": {
+   "en": "(Unique) Inflict 8 20 Power attacks on random foes. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) Causa 8 ataques de 20 de poder a inimigos aleatórios. Chance de causar <skill_bst 0>."
+  },
+  "976": {
+   "en": "(Unique) Removes debuffs on <skill_tgt> and raises all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Remove penalizações de <skill_tgt> e aumenta todos os atributos em 1 grau por 3 turnos."
+  },
+  "977": {
+   "en": "<skill_minhit>~<skill_maxhit> 150 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "<skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 150 de poder contra <skill_tgt>."
+  },
+  "978": {
+   "en": "Multiple 70 Power <skill_elm 0> attacks to <skill_tgt>. Number of hits depends on user's and target's Agility. Raises Attack of allies by 1 rank for 3 turns.",
+   "pt": "(Único) Vários ataques de <skill_elm 0> de 70 de poder contra <skill_tgt>. O número de acertos depende da agilidade do usuário e do alvo. Aumenta o ataque dos aliados em 1 grau por 3 turnos."
+  },
+  "979": {
+   "en": "(Unique) <skill_minhit> 50 Power <skill_elm 0> attacks to <skill_tgt>. High chance of inflicting <skill_bst 0> to <skill_tgt>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>. Chance alta de causar <skill_bst 0> a <skill_tgt>."
+  },
+  "981": {
+   "en": "215 Power <skill_elm 0> attack to <skill_tgt>. When Magic attacks may become Critical hits, always lands Critical hits.",
+   "pt": "Ataque de <skill_elm 0> de 215 de poder contra <skill_tgt>. Quando ataques de Magia puderem se tornar acertos críticos, sempre realiza acertos críticos."
+  },
+  "982": {
+   "en": "215 Power <skill_elm 0> attack to <skill_tgt>. When Magic attacks may become Critical hits, always lands Critical hits.",
+   "pt": "Ataque de <skill_elm 0> de 215 de poder contra <skill_tgt>. Quando ataques de Magia puderem se tornar acertos críticos, sempre realiza acertos críticos."
+  },
+  "983": {
+   "en": "215 Power <skill_elm 0> attack to <skill_tgt>. When Magic attacks may become Critical hits, always lands Critical hits.",
+   "pt": "Ataque de <skill_elm 0> de 215 de poder contra <skill_tgt>. Quando ataques de Magia puderem se tornar acertos críticos, sempre realiza acertos críticos."
+  },
+  "984": {
+   "en": "215 Power <skill_elm 0> attack to <skill_tgt>. When Magic attacks may become Critical hits, always lands Critical hits.",
+   "pt": "Ataque de <skill_elm 0> de 215 de poder contra <skill_tgt>. Quando ataques de Magia puderem se tornar acertos críticos, sempre realiza acertos críticos."
+  },
+  "985": {
+   "en": "<skill_minhit>~<skill_maxhit> 150 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "<skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 150 de poder contra <skill_tgt>."
+  },
+  "987": {
+   "en": "(Unique) <skill_minhit> 235 Power <skill_elm 0> attacks to <skill_tgt>, Pierce. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 235 de poder contra <skill_tgt>, trespassa. Chance de causar <skill_bst 0>."
+  },
+  "989": {
+   "en": "(Unique) <skill_minhit> 70 Power <skill_elm 0> attacks to <skill_tgt>. Greater effect if Critical.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 70 de poder contra <skill_tgt>. Efeito maior se for crítico."
+  },
+  "991": {
+   "en": "(Unique) <skill_minhit> 70 Power <skill_elm 0> attacks to <skill_tgt>. Chance of inflicting <skill_bst 0> or <skill_bst 1>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 70 de poder contra <skill_tgt>. Chance de causar <skill_bst 0> ou <skill_bst 1>."
+  },
+  "992": {
+   "en": "(Unique) Multiple 70 Power <skill_elm 0> attacks to <skill_tgt>. Number of hits depends on user's and target's Agility. Lower target's Defense by 1 rank for 3 turns.",
+   "pt": "(Único) Vários ataques de <skill_elm 0> de 70 de poder contra <skill_tgt>. O número de acertos depende da agilidade do usuário e do alvo. Reduz a defesa do alvo em 1 grau por 3 turnos."
+  },
+  "994": {
+   "en": "<skill_minhit> 100 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 100 de poder baseados em nível contra <skill_tgt>. Reduz a defesa ao mínimo por 3 turnos."
+  },
+  "995": {
+   "en": "(Unique) 100 Power <skill_elm 0> attack to <skill_tgt>. Inflicts medium Ice attack with Pierce effect to foes if the attack is successful. Chance of inflicting Charm or Poison.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 100 de poder contra <skill_tgt>. Causa um ataque de Gelo médio com efeito Trespassar aos inimigos se o ataque for bem-sucedido. Chance de causar Charme ou Veneno."
+  },
+  "999": {
+   "en": "(Unique) <skill_minhit> 50 Power <skill_elm 0> attacks to <skill_tgt>. Greater effect if the target has an ailment. High chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>. Efeito maior se o alvo tiver uma enfermidade. Chance alta de causar <skill_bst 0>."
+  },
+  "1000": {
+   "en": "(Unique) <skill_minhit> 50 Power <skill_elm 0> attacks to <skill_tgt>. When Magic attacks may become Critical hits, always lands Critical hits.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>. Quando ataques de Magia puderem se tornar acertos críticos, sempre realiza acertos críticos."
+  },
+  "1001": {
+   "en": "(Unique) 230 Power <skill_elm 0> attacks to <skill_tgt>, Pierce. Chance of inflicting <skill_bst 0> or <skill_bst 1>.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 230 de poder contra <skill_tgt>, trespassa. Chance de causar <skill_bst 0> ou <skill_bst 1>."
+  },
+  "1004": {
+   "en": "(Unique) 10 Power <skill_elm 0> attack to <skill_tgt>. Damage increases significantly if the target has an ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 10 de poder contra <skill_tgt>. O dano aumenta significativamente se o alvo tiver uma enfermidade."
+  },
+  "1005": {
+   "en": "(Unique) <skill_minhit> 100 Power <skill_elm 0> Strenth_based HP drain attacks to <skill_tgt>.",
+   "pt": "(Único) <skill_minhit> ataques de dreno de PV de <skill_elm 0> de 100 de poder baseados em Força contra <skill_tgt>."
+  },
+  "1006": {
+   "en": "400 Power level-based <skill_elm 0> attack to <skill_tgt>.",
+   "pt": "Ataque de <skill_elm 0> de 400 de poder baseado em nível contra <skill_tgt>."
+  },
+  "1007": {
+   "en": "650 Power level-based <skill_elm 0> attack to <skill_tgt>.",
+   "pt": "Ataque de <skill_elm 0> de 650 de poder baseado em nível contra <skill_tgt>."
+  },
+  "1008": {
+   "en": "200 Power level-based <skill_elm 0> HP/MP drain attack to <skill_tgt>.",
+   "pt": "Ataque de dreno de PV/PM de <skill_elm 0> de 200 de poder baseado em nível contra <skill_tgt>."
+  },
+  "1009": {
+   "en": "700 Power <skill_elm 0> attack to <skill_tgt>. Chance of inflicting <skill_bst 0>.",
+   "pt": "Ataque de <skill_elm 0> de 700 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>."
+  },
+  "1010": {
+   "en": "Fully restores HP and cures ailments for <skill_tgt>.",
+   "pt": "Restaura totalmente os PV e cura enfermidades de <skill_tgt>."
+  },
+  "1011": {
+   "en": "Fully restores HP and MP for <skill_tgt>.",
+   "pt": "Restaura totalmente os PV e PM de <skill_tgt>."
+  },
+  "1012": {
+   "en": "High chance of inflicting an ailment to <skill_tgt> and lowers all stats by 1 rank for 3 turns.",
+   "pt": "Chance alta de causar uma enfermidade contra <skill_tgt> e reduzir todos os atributos em 1 grau por 3 turnos."
+  },
+  "1013": {
+   "en": "Lowers all stats of <skill_tgt> to the minimum for 3 turns.",
+   "pt": "Reduz todos os atributos de <skill_tgt> ao mínimo por 3 turnos."
+  },
+  "1014": {
+   "en": "Raises all stats of <skill_tgt> to the max for 3 turns.",
+   "pt": "Aumenta todos os atributos de <skill_tgt> ao máximo por 3 turnos."
+  },
+  "1015": {
+   "en": "Greatly decreases damage to <skill_tgt> until the next turn.",
+   "pt": "Redução elevada do dano a <skill_tgt> até o próximo turno."
+  },
+  "1016": {
+   "en": "Removes all stat buff effects on <skill_tgt>, and returns ailment resistances to their original states.",
+   "pt": "Remove todas as benesses de atributos em <skill_tgt> e restaura as resistências a enfermidades aos valores originais."
+  },
+  "1017": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1018": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1019": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1020": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1021": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1022": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1023": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1024": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1025": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1026": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1027": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1028": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1029": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1030": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1031": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1032": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1033": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1034": {
+   "en": "All attacks, including Magic attacks, will become Critical hits for <skill_tgt> for 1 turn. Greatly increases the damage of the next attack.",
+   "pt": "Todos os ataques, incluindo ataques mágicos, se tornarão acertos críticos para <skill_tgt> por 1 turno. Aumenta muito o dano do próximo ataque."
+  },
+  "1035": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1036": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1037": {
+   "en": "Remove 2~5 Press Turn Icons from foe's next turn. One flashing Press Turn Icon remains at least .",
+   "pt": "Remove 2~5 ícones de pressão de turno do próximo turno do inimigo. Resta pelo menos um ícone de pressão de turno piscando."
+  },
+  "1038": {
+   "en": "Guarantees <skill_tgt>'s first attack on the next turn will miss.",
+   "pt": "Garante que o primeiro ataque de <skill_tgt> no próximo turno errará."
+  },
+  "1040": {
+   "en": "(Unique) Inflicts one of the following to <skill_tgt>: lowers all stats by 1 rank for 3 turns or instakill.",
+   "pt": "(Único) Causa um dos seguintes efeitos a <skill_tgt>: reduz todos os atributos em 1 grau por 3 turnos ou morte instantânea."
+  },
+  "1041": {
+   "en": "(Unique) 200 Power <skill_elm 0> attack to <skill_tgt>. When Magic attacks may become Critical hits, always lands Critical hits.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>. Quando ataques de Magia puderem se tornar acertos críticos, sempre realiza acertos críticos."
+  },
+  "1042": {
+   "en": "(Unique) Multiple 70 Power <skill_elm 0> attacks to <skill_tgt>. Number of hits depends on user's and target's Agility. Lowers Defense of <skill_tgt> by 1 rank for 3 turns.",
+   "pt": "(Único) Vários ataques de <skill_elm 0> de 70 de poder contra <skill_tgt>. O número de acertos depende da agilidade do usuário e do alvo. Reduz a defesa de <skill_tgt> em 1 grau por 3 turnos."
+  },
+  "1043": {
+   "en": "(Unique) 235 Power <skill_elm 0> attack to <skill_tgt>, chance of inflicting an ailment. Ignores affinity resistance and Pierces through.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 235 de poder contra <skill_tgt>, chance de causar uma enfermidade. Ignora resistência à afinidade e trespassa."
+  },
+  "1044": {
+   "en": "(Unique) 300 Power <skill_elm 0> attack to <skill_tgt>, Pierce. High chance of instakill if targets are afflicted with an Ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 300 de poder contra <skill_tgt>, trespassa. Chance alta de morte instantânea se os alvos estiverem afetados por uma enfermidade."
+  },
+  "1045": {
+   "en": "(Unique) 275 Power Strength-based <skill_elm 0> attack to <skill_tgt>. Greater effect if Critical.",
+   "pt": "(Único) Ataque de Força de <skill_elm 0> de 275 de poder contra <skill_tgt>. Efeito maior se for crítico."
+  },
+  "1046": {
+   "en": "(Unique) 150 Power <skill_elm 0> attack to <skill_tgt>. Damage increases based on the number of debuffs on targets.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 150 de poder contra <skill_tgt>. O dano aumenta conforme o número de penalizações nos alvos."
+  },
+  "1047": {
+   "en": "(Unique) Large HP and MP recovery to all allies (stock included). Set user's HP to 0. ",
+   "pt": "(Único) Recuperação grande de PV e PM para todos os aliados (incluindo estoque). Reduz os PV do usuário a 0."
+  },
+  "1048": {
+   "en": "(Unique) Greatly increases the damage of the next Magic-based attack from <skill_tgt>. Raises all stats to the max for 1 turns.",
+   "pt": "(Único) Aumento elevado do dano do próximo ataque de Magia de <skill_tgt>. Aumenta todos os atributos ao máximo por 1 turno."
+  },
+  "1049": {
+   "en": "(Unique) Greatly increases the damage of the next Strength-based attack from <skill_tgt>. Raises all stats to the max for 1 turns.",
+   "pt": "(Único) Aumento elevado do dano do próximo ataque de Força de <skill_tgt>. Aumenta todos os atributos ao máximo por 1 turno."
+  },
+  "1051": {
+   "en": "(Unique) 300 Power Strength-based <skill_elm 0> attack to <skill_tgt>. Low accuracy, but always lands Critical hits.",
+   "pt": "(Único) Ataque de Força de <skill_elm 0> de 300 de poder contra <skill_tgt>, baixa precisão, mas sempre realiza acertos críticos."
+  },
+  "1052": {
+   "en": "(Unique) <skill_minhit> 80 Power Strength-based <skill_elm 0> attacks to <skill_tgt>. High chance of landing Critical hits.",
+   "pt": "(Único) <skill_minhit> ataques de Força de <skill_elm 0> de 80 de poder contra <skill_tgt>. Chance alta de causar acertos críticos."
+  },
+  "1053": {
+   "en": "(Unique) 200 Power Strength-based <skill_elm 0> attacks to <skill_tgt>. Greater effect if Critical.",
+   "pt": "(Único) Ataques de Força de <skill_elm 0> de 200 de poder contra <skill_tgt>. Efeito maior se for crítico."
+  },
+  "1054": {
+   "en": "(Unique) <skill_minhit> 40 Power HP-based <skill_elm 0> attacks to <skill_tgt>. Removes ATT+ buff and lowers attack by 1 rank for 3 turns.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 40 de poder baseados em PV contra <skill_tgt>. Remove a benesse de ataque e reduz o ataque em 1 grau por 3 turnos."
+  },
+  "1055": {
+   "en": "(Unique) 230 Power Strength-based <skill_elm 0> attack to <skill_tgt>. Removes buffs and lowers all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Ataque de Força de <skill_elm 0> de 230 de poder contra <skill_tgt>. Remove benesses e reduz todos os atributos em 1 grau por 3 turnos."
+  },
+  "1056": {
+   "en": "<skill_minhit> 30 Power level-based <skill_elm 0> attacks to <skill_tgt>. Lowers Attack/Defense to the minimum for 3 turns.",
+   "pt": "<skill_minhit> ataques de <skill_elm 0> de 30 de poder baseados em nível contra <skill_tgt>. Reduz ataque/defesa ao mínimo por 3 turnos."
+  },
+  "1057": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 120 Power <skill_elm 0> attacks to <skill_tgt>. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 120 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>."
+  },
+  "1058": {
+   "en": "(Unique) Slight MP recovery to <skill_tgt> and raises Attack/Defence by 2 rank for 3 turns.",
+   "pt": "(Único) Recuperação pequena de PM para <skill_tgt> e aumenta ataque/defesa em 2 graus por 3 turnos."
+  },
+  "1059": {
+   "en": "(Unique) 155 Power <skill_elm 0> attack to <skill_tgt> and lowers all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 155 de poder contra <skill_tgt> e reduz todos os atributos em 1 grau por 3 turnos."
+  },
+  "1060": {
+   "en": "(Unique) 155 Power <skill_elm 0> attack to <skill_tgt>. Greater effect if the target has an ailment. High chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 155 de poder contra <skill_tgt>. Efeito maior se o alvo tiver uma enfermidade. Chance alta de causar <skill_bst 0>."
+  },
+  "1061": {
+   "en": "(Unique) 230 Power <skill_elm 0> attack to <skill_tgt> and lowers all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 230 de poder contra <skill_tgt> e reduz todos os atributos em 1 grau por 3 turnos."
+  },
+  "1062": {
+   "en": "(Unique) <skill_minhit> 25 Power Strength-based <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "(Único) <skill_minhit> ataques de Força de <skill_elm 0> de 25 de poder contra <skill_tgt>."
+  },
+  "1063": {
+   "en": "(Unique) 200 Power <skill_elm 0> attack to <skill_tgt>. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>."
+  },
+  "1064": {
+   "en": "<skill_minhit>~<skill_maxhit> Strength-based 120 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "<skill_minhit>~<skill_maxhit> ataques de Força de <skill_elm 0> de 120 de poder contra <skill_tgt>."
+  },
+  "1065": {
+   "en": "(Unique) 300 Power <skill_elm 0> attack to <skill_tgt>. Chance of inflicting Mud.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 300 de poder contra <skill_tgt>. Chance de causar Lama."
+  },
+  "1066": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 60 Power Strength-based <skill_elm 0> attack to <skill_tgt>. Low accuracy, but always lands Critical hits.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de Força de <skill_elm 0> de 60 de poder contra <skill_tgt>, baixa precisão, mas sempre realiza acertos críticos."
+  },
+  "1067": {
+   "en": "(Unique) 200 Power Almighty attack to <skill_tgt>. Chance of inflicting <skill_bst 0> and lowers Defense/Accuracy/Evasion by 1 rank for 3 turns.",
+   "pt": "(Único) Ataque de Onipotente de 200 de poder contra <skill_tgt>. Chance de causar <skill_bst 0> e reduzir defesa/precisão/evasão em 1 grau por 3 turnos."
+  },
+  "1068": {
+   "en": "(Unique) Greatly decreases damage to <skill_tgt> until the next turn, and raises Defense of all allies by 1 rank for 3 turns.",
+   "pt": "(Único) Redução elevada do dano a <skill_tgt> até o próximo turno e aumenta a defesa de todos os aliados em 1 grau por 3 turnos."
+  },
+  "1069": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power <skill_elm 0> attacks to <skill_tgt>. High chance of inflicting Sleep/Poison/Mud.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>. Chance alta de causar Sonolência/Veneno/Lama."
+  },
+  "1070": {
+   "en": "180 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "Ataque de <skill_elm 0> de 180 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1071": {
+   "en": "(Unique) 230 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 230 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa. Chance de causar <skill_bst 0>."
+  },
+  "1072": {
+   "en": "180 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "Ataque de <skill_elm 0> de 180 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1073": {
+   "en": "180 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "Ataque de <skill_elm 0> de 180 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1074": {
+   "en": "180 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "Ataque de <skill_elm 0> de 180 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1075": {
+   "en": "250 Power <skill_elm 0> attack to <skill_tgt>, always lands Critical hits.",
+   "pt": "Ataque de <skill_elm 0> de 250 de poder contra <skill_tgt>, sempre realiza acertos críticos."
+  },
+  "1076": {
+   "en": "<skill_minhit>~<skill_maxhit> 90 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "<skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 90 de poder contra <skill_tgt>."
+  },
+  "1077": {
+   "en": "(Unique) 235 Power Strength-based <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "(Único) Ataque de Força de <skill_elm 0> de 235 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1078": {
+   "en": "300 Power <skill_elm 0> attack to <skill_tgt>. High chance of landing Critical hits.",
+   "pt": "Ataque de <skill_elm 0> de 300 de poder contra <skill_tgt>. Chance alta de causar acertos críticos."
+  },
+  "1079": {
+   "en": "(Unique) Raises Accuracy/Evasion of <skill_tgt> to the max for 3 turns.",
+   "pt": "(Único) Aumenta a precisão/evasão de <skill_tgt> ao máximo por 3 turnos."
+  },
+  "1080": {
+   "en": "<skill_minhit>~<skill_maxhit> 150 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "<skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 150 de poder contra <skill_tgt>."
+  },
+  "1081": {
+   "en": "(Unique) 125 Power HP-based <skill_elm 0> attack to <skill_tgt>, Pierces. Greater effect if target has an ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 125 de poder baseado em PV contra <skill_tgt>, trespassa. Efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1082": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 150 Power <skill_elm 0> attacks to <skill_tgt>, Pierces.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 150 de poder contra <skill_tgt>, trespassa."
+  },
+  "1083": {
+   "en": "(Unique) Moderate HP recovery to <skill_tgt> and heals above MAX HP. Cures status ailments.",
+   "pt": "(Único) Recuperação moderada de PV para <skill_tgt> e cura acima dos PV máximos. Cura enfermidades."
+  },
+  "1084": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 150 Power Strength-based <skill_elm 0> attacks to <skill_tgt>, Pierces.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de Força de <skill_elm 0> de 150 de poder contra <skill_tgt>, trespassa."
+  },
+  "1085": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 75 Power <skill_elm 0> attacks to <skill_tgt>. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 75 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>."
+  },
+  "1086": {
+   "en": "(Unique) 235 Power <skill_elm 0> attack to <skill_tgt>. High chance of landing Critical hits, greater effect if Critical.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 235 de poder contra <skill_tgt>. Chance alta de causar acertos críticos, efeito maior se for crítico."
+  },
+  "1088": {
+   "en": "(Unique) Raises all stats of <skill_tgt> to the max for 1 turns.",
+   "pt": "(Único) Aumenta todos os atributos de <skill_tgt> ao máximo por 1 turno."
+  },
+  "1089": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 150 Power <skill_elm 0> attacks to <skill_tgt>, Pierces.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 150 de poder contra <skill_tgt>, trespassa."
+  },
+  "1090": {
+   "en": "(Unique) 100 Power <skill_elm 0> attack to <skill_tgt> and lowers all stats by 1 rank for 3 turns. Damage increases based on the number of debuffs on targets.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 100 de poder contra <skill_tgt> e reduz todos os atributos em 1 grau por 3 turnos. O dano aumenta conforme o número de penalizações nos alvos."
+  },
+  "1091": {
+   "en": "(Unique) 150 Power <skill_elm 0> attack to <skill_tgt>. Chance of inflicting <skill_bst 0>. Greater effect if target inflics with <skill_bst 0>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 150 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>. Efeito maior se o alvo estiver afetado por <skill_bst 0>."
+  },
+  "1092": {
+   "en": "(Unique) 220 Power <skill_elm 0> attack to <skill_tgt> and lowers all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 220 de poder contra <skill_tgt> e reduz todos os atributos em 1 grau por 3 turnos."
+  },
+  "1093": {
+   "en": "(Unique) 120 Power <skill_elm 0> attack to <skill_tgt>. Chance of instakill, greater effect when striking weakness.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 120 de poder contra <skill_tgt>. Chance de morte instantânea, efeito maior ao atingir a fraqueza."
+  },
+  "1094": {
+   "en": "(Unique) 235 Power <skill_elm 0> attacks to <skill_tgt>, Pierces. Chance of inflicting <skill_bst 0>/<skill_bst 1>/<skill_bst 2>, greater effect if target has an ailment.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 235 de poder contra <skill_tgt>, trespassa. Chance de causar <skill_bst 0>/<skill_bst 1>/<skill_bst 2>, efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1095": {
+   "en": "(Unique) 150 Power <skill_elm 0> HP/MP drain attack to <skill_tgt>. All skills of target will cost 1 MP for 1 turn.",
+   "pt": "(Único) Ataque de dreno de PV/PM de <skill_elm 0> de 150 de poder contra <skill_tgt>. Todas as habilidades do alvo custarão 1 PM por 1 turno."
+  },
+  "1096": {
+   "en": "Skips a turn without using a Press turn Icon.",
+   "pt": "Pula um turno sem usar um ícone de pressão de turno."
+  },
+  "1097": {
+   "en": "(Unique) 4~8 St-based 40 Power Almighty attacks to <skill_tgt>.",
+   "pt": "(Único) 4~8 ataques de Onipotente de 40 de poder baseados em Força contra <skill_tgt>."
+  },
+  "1098": {
+   "en": "(Unique) 4~8 St-based 50 Power Fire, Ice, Elec and Force attacks to <skill_tgt>, Pierces. High chance of instakill when striking weakness.",
+   "pt": "(Único) 4~8 ataques de Fogo, Gelo, Eletricidade e Potência de 50 de poder baseados em Força contra <skill_tgt>, trespassa. Chance alta de morte instantânea ao atingir a fraqueza."
+  },
+  "1099": {
+   "en": "(Unique) 4~8 St-based 50 Power Fire, Ice, Elec and Force attacks to <skill_tgt>, Pierces. High chance of instakill when striking weakness.",
+   "pt": "(Único) 4~8 ataques de Fogo, Gelo, Eletricidade e Potência de 50 de poder baseados em Força contra <skill_tgt>, trespassa. Chance alta de morte instantânea ao atingir a fraqueza."
+  },
+  "1100": {
+   "en": "(Unique) 4~8 St-based 50 Power Fire, Ice, Elec and Force attacks to <skill_tgt>, Pierces. High chance of instakill when striking weakness.",
+   "pt": "(Único) 4~8 ataques de Fogo, Gelo, Eletricidade e Potência de 50 de poder baseados em Força contra <skill_tgt>, trespassa. Chance alta de morte instantânea ao atingir a fraqueza."
+  },
+  "1101": {
+   "en": " (Unique) 200 Power <skill_elm 0> attack to <skill_tgt>, Pierces. Decreases the Dark Affinity of targets by 1 level for once.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>, trespassa. Reduz a afinidade dos alvos a Escuridão em 1 nível uma vez."
+  },
+  "1102": {
+   "en": "(Unique) 2 130 Power Light and Dark attacks to <skill_tgt>, Pierces. High chance of instakill when striking weakness.",
+   "pt": "(Único) 2 ataques de Luz e Escuridão de 130 de poder contra <skill_tgt>, trespassa. Chance alta de morte instantânea ao atingir a fraqueza."
+  },
+  "1104": {
+   "en": "(Unique) Multiple 70 Power <skill_elm 0> attacks to <skill_tgt>. Number of hits depends on user's and target's Agility. High chance of landing Critical hits.",
+   "pt": "(Único) Vários ataques de <skill_elm 0> de 70 de poder contra <skill_tgt>. O número de acertos depende da agilidade do usuário e do alvo. Chance alta de causar acertos críticos."
+  },
+  "1105": {
+   "en": "(Unique) Raises Defense/Accuracy/Evasion of <skill_tgt> by 2 ranks for 3 turns.",
+   "pt": "(Único) Aumenta defesa/precisão/evasão de <skill_tgt> em 2 graus por 3 turnos."
+  },
+  "1106": {
+   "en": "(Unique) Chance of inflicting <skill_bst 0>/<skill_bst 1>/<skill_bst 2> to <skill_tgt> and lowers Attack by 2 rank for 3 turns.",
+   "pt": "(Único) Chance de causar <skill_bst 0>/<skill_bst 1>/<skill_bst 2> a <skill_tgt> e reduzir o ataque em 2 graus por 3 turnos."
+  },
+  "1107": {
+   "en": "(Boss) 400 Power Level-based <skill_elm 0> attacks to <skill_tgt>, Pierce, lowers all stats to the minimum for 3 turns. Greatly decreases damage to all allies until the next turn.",
+   "pt": "(Chefe) Ataques de <skill_elm 0> de 400 de poder baseados em nível contra <skill_tgt>, trespassa, reduz todos os atributos ao mínimo por 3 turnos. Redução elevada do dano a todos os aliados até o próximo turno."
+  },
+  "1108": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power <skill_elm 0> HP drain attacks to <skill_tgt>. Places self into a state of Concentrate.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de dreno de PV de <skill_elm 0> de 50 de poder contra <skill_tgt>. Entra em estado de Concentrar."
+  },
+  "1109": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power <skill_elm 0> attacks to <skill_tgt>, chance of inflicting <skill_bst 0>. Places self into a state of Concentrate.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>, chance de causar <skill_bst 0>. Entra em estado de Concentrar."
+  },
+  "1111": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power <skill_elm 0> attacks to <skill_tgt>, guarantee Critical hits when Magic may become critical. Places self into a state of Concentrate.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>, garante acertos críticos quando ataques de Magia puderem se tornar críticos. Entra em estado de Concentrar."
+  },
+  "1112": {
+   "en": "Decreases damage to <skill_tgt> until the next turn.",
+   "pt": "Reduz o dano a <skill_tgt> até o próximo turno."
+  },
+  "1113": {
+   "en": "Raises all stats of <skill_tgt> to the max.",
+   "pt": "Aumenta todos os atributos de <skill_tgt> ao máximo."
+  },
+  "1114": {
+   "en": "Select <skill_tgt>, making target to draw enemy hostility for 3 turns. Lowers all stats of all foes to the minimum.",
+   "pt": "Selecione <skill_tgt>, fazendo o alvo atrair os ataques do inimigo por 3 turnos. Reduz todos os atributos de todos os inimigos ao mínimo."
+  },
+  "1115": {
+   "en": "Absorbs all attribute attacks against <skill_tgt> once for 2 turns.",
+   "pt": "Absorve todos os ataques de qualquer atributo contra <skill_tgt> uma vez por 2 turnos."
+  },
+  "1116": {
+   "en": "150 Power <skill_elm 0> HP drain attacks to <skill_tgt>, Pierces. High chance of landing Critical hits.",
+   "pt": "Ataques de dreno de PV de <skill_elm 0> de 150 de poder contra <skill_tgt>, trespassa. Chance alta de causar acertos críticos."
+  },
+  "1119": {
+   "en": "250 Power Strength-based <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "Ataque de Força de <skill_elm 0> de 250 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1121": {
+   "en": "When 1 or more allies are incapacitated, there is a high chance to summon and revive allies with full HP on the next turn.",
+   "pt": "Quando 1 ou mais aliados estiverem incapacitados, há uma chance alta de invocar e reviver aliados com PV totais no próximo turno."
+  },
+  "1122": {
+   "en": "Before each turn, inflicts 1~2 100 Power <skill_elm 0> MP drain attacks to <skill_tgt>.",
+   "pt": "Antes de cada turno, causa 1~2 ataques de dreno de PM de <skill_elm 0> de 100 de poder contra <skill_tgt>."
+  },
+  "1123": {
+   "en": "Before each turn, there is a high chance to add 2 Press Turn icons to the next turn.",
+   "pt": "Antes de cada turno, há uma chance alta de adicionar 2 ícones de pressão de turno ao próximo turno."
+  },
+  "1124": {
+   "en": "Before each turn, 3%~6% HP recovery to <skill_tgt>.",
+   "pt": "Antes de cada turno, recuperação de 3%~6% dos PV para <skill_tgt>."
+  },
+  "1126": {
+   "en": "(Unique) 235 Power <skill_elm 0> attacks to <skill_tgt>, Pierces. Cures status ailments for all allies.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 235 de poder contra <skill_tgt>, trespassa. Cura enfermidades de todos os aliados."
+  },
+  "1128": {
+   "en": "(Unique) 200 Power <skill_elm 0> attacks to <skill_tgt>. High chance of inflicting Charm to the target and all allies.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 200 de poder contra <skill_tgt>, chance alta de causar Charme ao alvo e a todos os aliados."
+  },
+  "1130": {
+   "en": "(Unique) 250 Power <skill_elm 0> attacks to <skill_tgt>. High chance of instakill.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 250 de poder contra <skill_tgt>. Chance alta de morte instantânea."
+  },
+  "1131": {
+   "en": "(Unique) 235 Power <skill_elm 0> attacks to <skill_tgt>, Pierces. Nullifies a Physical/Light/Dark attack against self once.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 235 de poder contra <skill_tgt>, trespassa. Anula um ataque de Físico/Luz/Escuridão contra si mesmo uma vez."
+  },
+  "1132": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power <skill_elm 0> attacks to <skill_tgt>. Nullifies a Fire/Ice/Elec/Force attack against self once.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 50 de poder contra <skill_tgt>. Anula um ataque de Fogo/Gelo/Eletricidade/Potência contra si mesmo uma vez."
+  },
+  "1133": {
+   "en": "(Unique) <skill_maxhit> 30 Power attack to <skill_tgt>. High chance of landing Critical hits, greater effect if Critical.",
+   "pt": "(Único) <skill_maxhit> ataques de 30 de poder contra <skill_tgt>. Chance alta de causar acertos críticos, efeito maior se for crítico."
+  },
+  "1134": {
+   "en": "(Unique) 150 Power <skill_elm 0> attack to <skill_tgt>. Damage increases based on the number of debuffs on targets.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 150 de poder contra <skill_tgt>. O dano aumenta conforme o número de penalizações nos alvos."
+  },
+  "1138": {
+   "en": "(Unique) 300 Power <skill_elm 0> attack to <skill_tgt>. Always lands Critical hits.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 300 de poder contra <skill_tgt>. Sempre realiza acertos críticos."
+  },
+  "1139": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power Strength-based <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de Força de <skill_elm 0> de 50 de poder contra <skill_tgt>."
+  },
+  "1140": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 100 Power <skill_elm 0> attacks to <skill_tgt>. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 100 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>."
+  },
+  "1141": {
+   "en": "(Unique) 150 Power Magic-based <skill_elm 0> attack to <skill_tgt>. Damage increases based on the number of debuffs on targets.",
+   "pt": "(Único) Ataque de Magia de <skill_elm 0> de 150 de poder contra <skill_tgt>. O dano aumenta conforme o número de penalizações nos alvos."
+  },
+  "1142": {
+   "en": "(Unique) Chance of inflicting an ailment to <skill_tgt> and lowers all stats by 1 rank for 3 turns.",
+   "pt": "(Único) Chance de causar uma enfermidade a <skill_tgt> e reduzir todos os atributos em 1 grau por 3 turnos."
+  },
+  "1143": {
+   "en": "(Unique) 200 Power <skill_elm 0> HP/MP drain attack to <skill_tgt>.",
+   "pt": "(Único) Ataque de dreno de PV/PM de <skill_elm 0> de 200 de poder contra <skill_tgt>."
+  },
+  "1144": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 40 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 40 de poder contra <skill_tgt>."
+  },
+  "1145": {
+   "en": "(Unique) Moderate HP recovery and removes ailments for <skill_tgt>. Decreases damage to <skill_tgt> until the next turn.",
+   "pt": "(Único) Recuperação moderada de PV e remove enfermidades de <skill_tgt>. Reduz o dano a <skill_tgt> até o próximo turno."
+  },
+  "1146": {
+   "en": "(Unique) 100 Power <skill_elm 0> attack to <skill_tgt> and lowers defence by 1 rank for 3 turns. Damage increases based on the number of debuffs on targets.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 100 de poder contra <skill_tgt> e reduz a defesa em 1 grau por 3 turnos. O dano aumenta conforme o número de penalizações nos alvos."
+  },
+  "1147": {
+   "en": "(Unique) <skill_minhit> 120 Power <skill_elm 0> Strength-based attacks to <skill_tgt>, Pierce. Always lands Critical hits.",
+   "pt": "(Único) <skill_minhit> ataques de Força de <skill_elm 0> de 120 de poder contra <skill_tgt>, trespassa. Sempre realiza acertos críticos."
+  },
+  "1148": {
+   "en": "(Unique) 200 Power <skill_elm 0> attack to <skill_tgt>. Greater effect if target has an ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>. Efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1149": {
+   "en": "(Unique) Moderate HP/MP recovery and removes ailments for <skill_tgt>.",
+   "pt": "(Único) Recuperação moderada de PV/PM e remove enfermidades de <skill_tgt>."
+  },
+  "1150": {
+   "en": "(Unique) <skill_minhit> 80 Power Strength-based <skill_elm 0> attacks to <skill_tgt>. High chance of landing Critical hits.",
+   "pt": "(Único) <skill_minhit> ataques de Força de <skill_elm 0> de 80 de poder contra <skill_tgt>. Chance alta de causar acertos críticos."
+  },
+  "1151": {
+   "en": "(Unique) <skill_minhit> 40 Power <skill_elm 0> attacks to <skill_tgt>. Greater effect if target has an ailment.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 40 de poder contra <skill_tgt>. Efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1152": {
+   "en": "(Unique) 130 Power <skill_elm 0> attack to <skill_tgt>, Pierce, chance of instakill. Greater effect if target has an ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 130 de poder contra <skill_tgt>, trespassa, chance de morte instantânea. Efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1153": {
+   "en": "(Unique) 130 Power <skill_elm 0> attack to <skill_tgt>, Pierce, chance of instakill. Greater effect if target has an ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 130 de poder contra <skill_tgt>, trespassa, chance de morte instantânea. Efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1154": {
+   "en": "(Unique) 100 Power <skill_elm 0> attack to <skill_tgt> and lowers Accuracy/Evasion by 1 rank for 3 turns. Damage increases based on the number of debuffs.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 100 de poder contra <skill_tgt> e reduz precisão/evasão em 1 grau por 3 turnos. O dano aumenta conforme o número de penalizações."
+  },
+  "1155": {
+   "en": "(Unique) Increases the damage of the next ST-based attack of <skill_tgt> and adds Pierce effect. The lower the HP of target, the more damage through skills.",
+   "pt": "(Único) Aumenta o dano do próximo ataque de Força de <skill_tgt> e adiciona o efeito Trespassar. Quanto menores os PV do alvo, maior o dano das habilidades."
+  },
+  "1156": {
+   "en": "(Unique) Increases the damage of the next Magic-based attack of <skill_tgt> and adds Pierce effect. Inflicting Shroud to target.",
+   "pt": "(Único) Aumenta o dano do próximo ataque de Magia de <skill_tgt> e adiciona o efeito Trespassar. Causa Mortalha ao alvo."
+  },
+  "1157": {
+   "en": "(Unique) <skill_minhit> 60 Power <skill_elm 0> attacks to <skill_tgt>. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 60 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>."
+  },
+  "1158": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 50 Power <skill_elm 0> HP/MP drain attack to <skill_tgt>. ",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataque de dreno de PV/PM de <skill_elm 0> de 50 de poder contra <skill_tgt>."
+  },
+  "1159": {
+   "en": "(Unique) 200 Power <skill_elm 0> attack to <skill_tgt>. High chance of inflicting <skill_bst 0>/<skill_bst 1>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 200 de poder contra <skill_tgt>. Chance alta de causar <skill_bst 0>/<skill_bst 1>."
+  },
+  "1160": {
+   "en": "(Unique) 150 Power <skill_elm 0> attack to <skill_tgt>, Pierce. Always lands Critical hits. Raises Accuracy/Evasion of self to the max for 3 turns.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 150 de poder contra <skill_tgt>, trespassa. Sempre realiza acertos críticos. Aumenta a própria precisão/evasão ao máximo por 3 turnos."
+  },
+  "1161": {
+   "en": "(Unique) <skill_minhit> 125 Power <skill_elm 0> attacks to <skill_tgt>. Greater effect if Critical.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 125 de poder contra <skill_tgt>. Efeito maior se for crítico."
+  },
+  "1162": {
+   "en": "230 Power <skill_elm 0> Strength-based attacks to <skill_tgt>, Pierce.",
+   "pt": "Ataques de Força de <skill_elm 0> de 230 de poder contra <skill_tgt>, trespassa."
+  },
+  "1163": {
+   "en": "(Unique) <skill_minhit> 35 Power <skill_elm 0> attacks to <skill_tgt>, Pierce. Removes stat buff effects on targets.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 35 de poder contra <skill_tgt>, trespassa. Remove benesses de atributos dos alvos."
+  },
+  "1164": {
+   "en": "(Unique) <skill_minhit> 40 Power <skill_elm 0> attacks to <skill_tgt>. Damage increases significantly based on the number of foes.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 40 de poder contra <skill_tgt>. O dano aumenta significativamente conforme o número de inimigos."
+  },
+  "1165": {
+   "en": "(Unique) 100 Power <skill_elm 0> attack to <skill_tgt> and lowers defence by 1 rank for 3 turns. Damage increases based on the number of debuffs on targets.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 100 de poder contra <skill_tgt> e reduz a defesa em 1 grau por 3 turnos. O dano aumenta conforme o número de penalizações nos alvos."
+  },
+  "1166": {
+   "en": "(Unique) 130 Power <skill_elm 0> attack to <skill_tgt>. Chance of inflicting <skill_bst 0>/<skill_bst 1>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 130 de poder contra <skill_tgt>. Chance de causar <skill_bst 0>/<skill_bst 1>."
+  },
+  "1167": {
+   "en": "(Unique) High chance of inflicting <skill_bst 0> to <skill_tgt>. Lowers Attack/Defense by 2 ranks for 3 turns.",
+   "pt": "(Único) Chance alta de causar <skill_bst 0> a <skill_tgt>. Reduz ataque/defesa em 2 graus por 3 turnos."
+  },
+  "1168": {
+   "en": "(Unique) <skill_minhit>~<skill_maxhit> 120 Power <skill_elm 0> attack to <skill_tgt>, Pierce. Greater effect if target has an ailment. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit>~<skill_maxhit> ataques de <skill_elm 0> de 120 de poder contra <skill_tgt>, trespassa. Efeito maior se o alvo tiver uma enfermidade. Chance de causar <skill_bst 0>."
+  },
+  "1169": {
+   "en": "(Unique) Greatly increases the damage of the next Magic-based attack from <skill_tgt>. Remove 1 Press Turn Icon from the next turn.",
+   "pt": "(Único) Aumento elevado do dano do próximo ataque de Magia de <skill_tgt>. Remove 1 ícone de pressão de turno do próximo turno."
+  },
+  "1170": {
+   "en": "(Unique) 160 Power <skill_elm 0> attack to <skill_tgt>. Removes stat buff effects on <skill_tgt>.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 160 de poder contra <skill_tgt>. Remove benesses de atributos de <skill_tgt>."
+  },
+  "1171": {
+   "en": "(Unique) <skill_minhit> 120 Power <skill_elm 0> attack to <skill_tgt>. Greater effect if target has an ailment. Chance of inflicting <skill_bst 0>.",
+   "pt": "(Único) <skill_minhit> ataques de <skill_elm 0> de 120 de poder contra <skill_tgt>. Efeito maior se o alvo tiver uma enfermidade. Chance de causar <skill_bst 0>."
+  },
+  "1172": {
+   "en": "(Unique) 320 Power <skill_elm 0> attack to <skill_tgt>. Lowers user's Attack to the minimum.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 320 de poder contra <skill_tgt>. Reduz o ataque do usuário ao mínimo."
+  },
+  "1173": {
+   "en": "(Unique) 320 Power <skill_elm 0> attack to <skill_tgt>. Lowers user's Attack to the minimum.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 320 de poder contra <skill_tgt>. Reduz o ataque do usuário ao mínimo."
+  },
+  "1174": {
+   "en": "(Unique) 250 Power <skill_elm 0> attack to <skill_tgt>. Removes target's stat buff, charge and barrier effects.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 250 de poder contra <skill_tgt>. Remove os efeitos de benesses de atributos, Carregar e barreira do alvo."
+  },
+  "1175": {
+   "en": "(Unique) 230 Power <skill_elm 0> attack to <skill_tgt>, Pierce. High chance of instakill.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 230 de poder contra <skill_tgt>, trespassa. Chance alta de morte instantânea."
+  },
+  "1176": {
+   "en": "Inflicts Poison Heal to <skill_tgt>, causing the next HP recovery skill to deal damage equal to the amount restored instead (will retain at least 1 HP).",
+   "pt": "Causa Cura Venenosa a <skill_tgt>, fazendo a próxima habilidade de recuperação de PV causar dano igual à quantidade restaurada (manterá pelo menos 1 PV)."
+  },
+  "1177": {
+   "en": "Inflicts Poison Heal to <skill_tgt>, causing the next HP recovery skill to deal damage equal to the amount restored instead (will retain at least 1 HP).",
+   "pt": "Causa Cura Venenosa a <skill_tgt>, fazendo a próxima habilidade de recuperação de PV causar dano igual à quantidade restaurada (manterá pelo menos 1 PV)."
+  },
+  "1178": {
+   "en": "(Unique) 230 Power <skill_elm 0> attack to <skill_tgt>. Ignores affinity resistance and Pierces through.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 230 de poder contra <skill_tgt>. Ignora resistência à afinidade e trespassa."
+  },
+  "1179": {
+   "en": "(Unique) <skill_maxhit> 80 Power <skill_elm 0> attacks to <skill_tgt>.",
+   "pt": "(Único) <skill_maxhit> ataques de <skill_elm 0> de 80 de poder contra <skill_tgt>."
+  },
+  "1180": {
+   "en": "(Unique) 180 Power <skill_elm 0> attack to <skill_tgt>. Chance of inflicting Mud. Greater effect if target has an ailment.",
+   "pt": "(Único) Ataque de <skill_elm 0> de 180 de poder contra <skill_tgt>. Chance de causar Lama. Efeito maior se o alvo tiver uma enfermidade."
+  },
+  "1181": {
+   "en": "(Unique) 100 Power <skill_elm 0> Strength-based attack to <skill_tgt>. Greater effect if Critical.",
+   "pt": "(Único) Ataque de Força de <skill_elm 0> de 100 de poder contra <skill_tgt>. Efeito maior se for crítico."
+  },
+  "1231": {
+   "en": "(Unique) 230 Power <skill_elm 0> attacks to <skill_tgt>, Pierces. Decreases the Elec/<skill_elm 0> Affinity of the target by 2 level for once.",
+   "pt": "(Único) Ataques de <skill_elm 0> de 230 de poder contra <skill_tgt>, trespassa. Reduz a afinidade do alvo a Eletricidade/<skill_elm 0> em 2 níveis uma vez."
+  }
+ }
+}

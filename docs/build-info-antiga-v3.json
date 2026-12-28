@@ -1,0 +1,512 @@
+{
+ "base": "final-antiga-v2",
+ "regra": {
+  "largura_max_em": 17.6,
+  "max_caracteres": 34,
+  "evidencia": "v9 em jogo (2026-12-27): Remiel 39 caracteres/19,59 em e Koppa Tengu 37/18,59 em escapam da caixa; pt oficial p99 18,04 em, máximo 19,03 em; teto adotado 17,6 em e 34 caracteres, só nos perfis traduzidos"
+ },
+ "perfis_traduzidos": 134,
+ "perfis_corrigidos": 51,
+ "indices_corrigidos": [
+  3,
+  33,
+  50,
+  71,
+  73,
+  91,
+  101,
+  102,
+  110,
+  123,
+  124,
+  125,
+  143,
+  150,
+  151,
+  154,
+  177,
+  196,
+  199,
+  217,
+  220,
+  239,
+  262,
+  284,
+  286,
+  294,
+  306,
+  329,
+  338,
+  347,
+  348,
+  367,
+  389,
+  420,
+  530,
+  541,
+  545,
+  546,
+  548,
+  622,
+  788,
+  790,
+  791,
+  798,
+  800,
+  933,
+  940,
+  951,
+  952,
+  955,
+  956
+ ],
+ "maior_linha_antes": 40,
+ "maior_largura_antes_em": 19.62,
+ "outras_tabelas_sem_correcao": {
+  "CharacterName": {
+   "max_line": 29,
+   "com_quebra": 0,
+   "reais": 629
+  },
+  "DevilRace": {
+   "max_line": 25,
+   "com_quebra": 0,
+   "reais": 53
+  },
+  "LoadingMess": {
+   "max_line": 62,
+   "com_quebra": 289,
+   "reais": 289
+  },
+  "SkillName": {
+   "max_line": 34,
+   "com_quebra": 0,
+   "reais": 910
+  },
+  "SkillHelpMess": {
+   "max_line": 207,
+   "com_quebra": 0,
+   "reais": 889
+  },
+  "ItemName": {
+   "max_line": 27,
+   "com_quebra": 0,
+   "reais": 586
+  },
+  "GardenSpeechMsg_001_Boy": {
+   "max_line": 59,
+   "com_quebra": 47,
+   "reais": 73
+  },
+  "GardenSpeechMsg_002_Young": {
+   "max_line": 64,
+   "com_quebra": 62,
+   "reais": 75
+  },
+  "GardenSpeechMsg_003_Hero": {
+   "max_line": 60,
+   "com_quebra": 56,
+   "reais": 74
+  },
+  "GardenSpeechMsg_005_Gentle": {
+   "max_line": 60,
+   "com_quebra": 64,
+   "reais": 74
+  },
+  "GardenSpeechMsg_006_Ijin": {
+   "max_line": 59,
+   "com_quebra": 49,
+   "reais": 60
+  },
+  "GardenSpeechMsg_007_Oldman": {
+   "max_line": 65,
+   "com_quebra": 59,
+   "reais": 73
+  },
+  "GardenSpeechMsg_008_Girl": {
+   "max_line": 67,
+   "com_quebra": 47,
+   "reais": 73
+  },
+  "GardenSpeechMsg_009_Gal": {
+   "max_line": 62,
+   "com_quebra": 63,
+   "reais": 76
+  },
+  "GardenSpeechMsg_010_Lady": {
+   "max_line": 60,
+   "com_quebra": 60,
+   "reais": 73
+  },
+  "GardenSpeechMsg_011_Witch": {
+   "max_line": 57,
+   "com_quebra": 64,
+   "reais": 70
+  },
+  "GardenSpeechMsg_012_Beast": {
+   "max_line": 46,
+   "com_quebra": 56,
+   "reais": 69
+  },
+  "GardenSpeechMsg_013_Heeho": {
+   "max_line": 57,
+   "com_quebra": 55,
+   "reais": 73
+  },
+  "GardenSpeechMsg_014_Kaijin": {
+   "max_line": 49,
+   "com_quebra": 53,
+   "reais": 65
+  }
+ },
+ "tabelas": {
+  "CharacterName": {
+   "entries": 1290,
+   "size_uexp": 630676,
+   "name_map": 334,
+   "fnames": 41287,
+   "fname_max_idx": 333,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "DevilRace": {
+   "entries": 53,
+   "size_uexp": 25512,
+   "name_map": 79,
+   "fnames": 1703,
+   "fname_max_idx": 78,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "LoadingMess": {
+   "entries": 1201,
+   "size_uexp": 747786,
+   "name_map": 332,
+   "fnames": 38439,
+   "fname_max_idx": 331,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "DevilProfile": {
+   "entries": 1201,
+   "size_uexp": 845467,
+   "name_map": 343,
+   "fnames": 38439,
+   "fname_max_idx": 342,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "SkillName": {
+   "entries": 950,
+   "size_uexp": 469234,
+   "name_map": 130,
+   "fnames": 30407,
+   "fname_max_idx": 129,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "SkillHelpMess": {
+   "entries": 950,
+   "size_uexp": 602307,
+   "name_map": 979,
+   "fnames": 30407,
+   "fname_max_idx": 978,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "ItemName": {
+   "entries": 896,
+   "size_uexp": 448894,
+   "name_map": 324,
+   "fnames": 28679,
+   "fname_max_idx": 323,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_001_Boy": {
+   "entries": 103,
+   "size_uexp": 49761,
+   "name_map": 49,
+   "fnames": 2673,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_002_Young": {
+   "entries": 105,
+   "size_uexp": 53903,
+   "name_map": 49,
+   "fnames": 2695,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_003_Hero": {
+   "entries": 104,
+   "size_uexp": 52675,
+   "name_map": 49,
+   "fnames": 2684,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_005_Gentle": {
+   "entries": 104,
+   "size_uexp": 53277,
+   "name_map": 49,
+   "fnames": 2684,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_006_Ijin": {
+   "entries": 90,
+   "size_uexp": 46101,
+   "name_map": 49,
+   "fnames": 2530,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_007_Oldman": {
+   "entries": 103,
+   "size_uexp": 52727,
+   "name_map": 49,
+   "fnames": 2673,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_008_Girl": {
+   "entries": 103,
+   "size_uexp": 50523,
+   "name_map": 49,
+   "fnames": 2673,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_009_Gal": {
+   "entries": 106,
+   "size_uexp": 54228,
+   "name_map": 49,
+   "fnames": 2706,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_010_Lady": {
+   "entries": 103,
+   "size_uexp": 52034,
+   "name_map": 49,
+   "fnames": 2673,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_011_Witch": {
+   "entries": 100,
+   "size_uexp": 51194,
+   "name_map": 49,
+   "fnames": 2640,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_012_Beast": {
+   "entries": 99,
+   "size_uexp": 46392,
+   "name_map": 49,
+   "fnames": 2629,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_013_Heeho": {
+   "entries": 103,
+   "size_uexp": 49508,
+   "name_map": 49,
+   "fnames": 2673,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  },
+  "GardenSpeechMsg_014_Kaijin": {
+   "entries": 95,
+   "size_uexp": 47265,
+   "name_map": 49,
+   "fnames": 2585,
+   "fname_max_idx": 48,
+   "fnames_fora_do_mapa": 0,
+   "validado": true
+  }
+ },
+ "maior_linha_depois": 34,
+ "maior_largura_depois_em": 17.6,
+ "diff_vs_base": [
+  "DevilProfile.uexp",
+  "DevilProfile.uasset"
+ ],
+ "arquivos": {
+  "CharacterName.uasset": {
+   "size": 9988,
+   "md5": "1890eb18989ca02fc84d8dee5b00c31f"
+  },
+  "CharacterName.uexp": {
+   "size": 630676,
+   "md5": "997e764c06b3bb797de840bf58f28d5f"
+  },
+  "DevilProfile.uasset": {
+   "size": 10274,
+   "md5": "3467e41656028fa26c5dda57f864060e"
+  },
+  "DevilProfile.uexp": {
+   "size": 845467,
+   "md5": "ac0072fb9d0f2be6e2543bc10bdb3ca7"
+  },
+  "DevilRace.uasset": {
+   "size": 2301,
+   "md5": "3f33daa98264bce10a0172cf2812128b"
+  },
+  "DevilRace.uexp": {
+   "size": 25512,
+   "md5": "d7a38c84f0c124d0888c4e2870afb53b"
+  },
+  "ItemName.uasset": {
+   "size": 9210,
+   "md5": "7caf5452aeb29329e2496c877178c2bf"
+  },
+  "ItemName.uexp": {
+   "size": 448894,
+   "md5": "6c3312146b354a949deb17f186e74fa1"
+  },
+  "LoadingMess.uasset": {
+   "size": 10113,
+   "md5": "30caf7c9b9b7082b99d00ba964419f92"
+  },
+  "LoadingMess.uexp": {
+   "size": 747786,
+   "md5": "093ac3cc193627b9286633db9271f0b1"
+  },
+  "SkillHelpMess.uasset": {
+   "size": 27503,
+   "md5": "ccb7307696552c11ccfad8df90217b48"
+  },
+  "SkillHelpMess.uexp": {
+   "size": 602307,
+   "md5": "103d0ad4a5103992328303b43a820ae7"
+  },
+  "SkillName.uasset": {
+   "size": 4419,
+   "md5": "25a0d9eda531a3fb3565e6620b12aeca"
+  },
+  "SkillName.uexp": {
+   "size": 469234,
+   "md5": "0a385c117856b7968266a0839987dfa7"
+  },
+  "GardenSpeech/GardenSpeechMsg_001_Boy.uasset": {
+   "size": 1684,
+   "md5": "885e3b908acd795a92602c3b10580a06"
+  },
+  "GardenSpeech/GardenSpeechMsg_001_Boy.uexp": {
+   "size": 49761,
+   "md5": "f078e0e842ce77468017e62a8e4adb7b"
+  },
+  "GardenSpeech/GardenSpeechMsg_002_Young.uasset": {
+   "size": 1688,
+   "md5": "1bab43f7de8b687d378dddf7235ff782"
+  },
+  "GardenSpeech/GardenSpeechMsg_002_Young.uexp": {
+   "size": 53903,
+   "md5": "536b6273726a3159a9084ccbc8b87ae7"
+  },
+  "GardenSpeech/GardenSpeechMsg_003_Hero.uasset": {
+   "size": 1686,
+   "md5": "5a8015762ca4849a11da993d8e4b634a"
+  },
+  "GardenSpeech/GardenSpeechMsg_003_Hero.uexp": {
+   "size": 52675,
+   "md5": "b59fe79c80f21380950731d2513423b7"
+  },
+  "GardenSpeech/GardenSpeechMsg_005_Gentle.uasset": {
+   "size": 1690,
+   "md5": "a46a45b0154cc2b68e4657205e56485d"
+  },
+  "GardenSpeech/GardenSpeechMsg_005_Gentle.uexp": {
+   "size": 53277,
+   "md5": "c54642cfff5e9604c3901c10be7a1758"
+  },
+  "GardenSpeech/GardenSpeechMsg_006_Ijin.uasset": {
+   "size": 1686,
+   "md5": "f737b921f1a1c7b5732eba715e3720fd"
+  },
+  "GardenSpeech/GardenSpeechMsg_006_Ijin.uexp": {
+   "size": 46101,
+   "md5": "f28955931714d74e73f11708bc028a84"
+  },
+  "GardenSpeech/GardenSpeechMsg_007_Oldman.uasset": {
+   "size": 1690,
+   "md5": "87eb0142770b29eb3b4edbf285179612"
+  },
+  "GardenSpeech/GardenSpeechMsg_007_Oldman.uexp": {
+   "size": 52727,
+   "md5": "6736e51dd76c2e623de1afd0bd6f683f"
+  },
+  "GardenSpeech/GardenSpeechMsg_008_Girl.uasset": {
+   "size": 1686,
+   "md5": "fa1eef15ae2975077440e606267b9cbc"
+  },
+  "GardenSpeech/GardenSpeechMsg_008_Girl.uexp": {
+   "size": 50523,
+   "md5": "b5e091c5475bf04c5c42f15045beb2ac"
+  },
+  "GardenSpeech/GardenSpeechMsg_009_Gal.uasset": {
+   "size": 1684,
+   "md5": "eda93437b503c24a6987bfc4f27c69f6"
+  },
+  "GardenSpeech/GardenSpeechMsg_009_Gal.uexp": {
+   "size": 54228,
+   "md5": "7b9c39120d69c6e63b40e12ec38c0047"
+  },
+  "GardenSpeech/GardenSpeechMsg_010_Lady.uasset": {
+   "size": 1686,
+   "md5": "44661eaade1b6a93a915e8e765454ceb"
+  },
+  "GardenSpeech/GardenSpeechMsg_010_Lady.uexp": {
+   "size": 52034,
+   "md5": "e4c6043a563226d6387e9865e679fb67"
+  },
+  "GardenSpeech/GardenSpeechMsg_011_Witch.uasset": {
+   "size": 1688,
+   "md5": "8baab916780489e7a1ce3acd7275b748"
+  },
+  "GardenSpeech/GardenSpeechMsg_011_Witch.uexp": {
+   "size": 51194,
+   "md5": "2ef074a9c209cabb68c22aa93c2e44f5"
+  },
+  "GardenSpeech/GardenSpeechMsg_012_Beast.uasset": {
+   "size": 1688,
+   "md5": "249de90fdcc934fdf4be8fdb5ce1ccfd"
+  },
+  "GardenSpeech/GardenSpeechMsg_012_Beast.uexp": {
+   "size": 46392,
+   "md5": "69f3a682254765b82c563f7f93aa2fdf"
+  },
+  "GardenSpeech/GardenSpeechMsg_013_Heeho.uasset": {
+   "size": 1688,
+   "md5": "883c3e50bae62422a90a60e0456d0b2c"
+  },
+  "GardenSpeech/GardenSpeechMsg_013_Heeho.uexp": {
+   "size": 49508,
+   "md5": "9469451b9c65e90cbc50e6ec3a50008c"
+  },
+  "GardenSpeech/GardenSpeechMsg_014_Kaijin.uasset": {
+   "size": 1690,
+   "md5": "bd2632ef66218e29ec40f42202df6710"
+  },
+  "GardenSpeech/GardenSpeechMsg_014_Kaijin.uexp": {
+   "size": 47265,
+   "md5": "28c9667461a295642e0f7ddd5dc5a56d"
+  }
+ }
+}

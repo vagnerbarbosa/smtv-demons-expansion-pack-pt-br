@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera final-antiga/: tradução pt-BR completa para a versão antiga do
+"""Gera build/final-antiga/: tradução pt-BR completa para a versão antiga do
 mod Demon Expansion (pak 1,15 GB, 2025-03-09)
 em 2026-12-27.
 
@@ -18,7 +18,7 @@ tamanhos das da Sp014 nas 13).
 """
 import hashlib, json, os, re, shutil, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
 PH = re.compile(r'^(NOT ?USED|.*_ID_\d+.*|.*_NAME_\d+$|DUMMY)', re.I)
@@ -164,7 +164,7 @@ class TagParser:
         assert self.d[end:] == b'\x00\x00\x00\x00\xc1\x83\x2a\x9e'
         return self.fnames
 
-MANUAL = json.load(open('traducoes-antiga.json'))
+MANUAL = json.load(open('traducoes/antiga.json'))
 # Perfis cujo inglês é idêntico ao do demônio nativo correspondente:
 # reusa o pt oficial dele (Baal Zebul=Beelzebub, Kali A, Metatron, Cu A).
 PROFILE_COUNTERPART = {185: 81, 872: 190, 945: 241, 954: 36}
@@ -173,9 +173,9 @@ PROFILE_COUNTERPART = {185: 81, 872: 190, 945: 241, 954: 36}
 REPURPOSED = {'SkillName': {190, 337, 883}, 'SkillHelpMess': {190, 337, 883}}
 
 TABLES = {
-    'CharacterName': ('final/CharacterName.uexp', r'Common\CharacterName'),
-    'DevilProfile': ('DevilProfile.uexp', r'Camp\Status\DevilProfile'),
-    'SkillName': ('SkillName.uexp', r'Battle\Skill\SkillName'),
+    'CharacterName': ('mod-en/CharacterName.uexp', r'Common\CharacterName'),
+    'DevilProfile': ('mod-en/DevilProfile.uexp', r'Camp\Status\DevilProfile'),
+    'SkillName': ('mod-en/SkillName.uexp', r'Battle\Skill\SkillName'),
     'SkillHelpMess': ('mod-en/SkillHelpMess.uexp', r'Battle\Skill\SkillHelpMess'),
     'ItemName': ('mod-en/ItemName.uexp', r'Item\ItemName'),
     'LoadingMess': ('mod-en/LoadingMess.uexp', r'Common\LoadingMess'),
@@ -189,9 +189,9 @@ GARDEN = ['GardenSpeechMsg_001_Boy', 'GardenSpeechMsg_002_Young',
           'GardenSpeechMsg_014_Kaijin']
 PAK_PREFIX = r'Project\Content\L10N\pt\Blueprints\Gamedata\BinTable' + '\\'
 
-os.makedirs('final-antiga/GardenSpeech', exist_ok=True)
+os.makedirs('build/final-antiga/GardenSpeech', exist_ok=True)
 report = {'base_mod': 'Demon Expansion versão antiga (pak 1,15 GB, 2025-03-09)',
-          'traducao_base': 'final-v8 + traducoes-antiga.json', 'tabelas': {}}
+          'traducao_base': 'build/final-v8 + traducoes-antiga.json', 'tabelas': {}}
 
 def register(table, pak_rel, data, extra):
     info = {'pak_path': PAK_PREFIX + pak_rel + '.uexp/.uasset',
@@ -204,7 +204,7 @@ def register(table, pak_rel, data, extra):
 for table, (sp_path, pak_rel) in TABLES.items():
     _, old, _ = parse(f'antiga-en/{table}.uexp')
     _, pt, pt_tail = parse(f'oficial-pt/{table}.uexp')
-    _, v8, _ = parse(f'final-v8/{table}.uexp')
+    _, v8, _ = parse(f'build/final-v8/{table}.uexp')
     _, sp, _ = parse(sp_path)
     assert len(old) == len(pt), (table, len(old), len(pt))
     manual = {int(i): t for i, t in MANUAL.get(table, {}).items()}
@@ -240,10 +240,10 @@ for table, (sp_path, pak_rel) in TABLES.items():
         else:
             out_entries.append((e['prefix'], e['hashfield'], e['textfield']))
     data = assemble(out_entries, pt_tail, len(pt))
-    open(f'final-antiga/{table}.uexp', 'wb').write(data)
+    open(f'build/final-antiga/{table}.uexp', 'wb').write(data)
     off = patch_uasset(f'oficial-pt/{table}.uasset',
                        os.path.getsize(f'oficial-pt/{table}.uexp'),
-                       f'final-antiga/{table}.uasset', len(data))
+                       f'build/final-antiga/{table}.uasset', len(data))
     register(table, pak_rel, data,
              {'entries': len(pt), 'buraco_antiga': len(hole),
               'injetados': len(translations), 'fontes': fontes,
@@ -252,17 +252,17 @@ for table, (sp_path, pak_rel) in TABLES.items():
 
 # ---------- DevilRace: entradas 0-52 da v8 (sem Reaper) ----------
 _, old_race, _ = parse('antiga-en/DevilRace.uexp')
-_, v8_race, v8_race_tail = parse('final-v8/DevilRace.uexp')
+_, v8_race, v8_race_tail = parse('build/final-v8/DevilRace.uexp')
 assert len(old_race) == 53 and len(v8_race) == 54
 assert [e['text'].strip() for e in old_race] == \
     ['Godly', 'Tenma'] + [e['text'].strip() for e in old_race[2:]]
 out_entries = [(e['prefix'], e['hashfield'], e['textfield'])
                for e in v8_race[:53]]
 data = assemble(out_entries, v8_race_tail, 53)
-open('final-antiga/DevilRace.uexp', 'wb').write(data)
-off = patch_uasset('final-v8/DevilRace.uasset',
-                   os.path.getsize('final-v8/DevilRace.uexp'),
-                   'final-antiga/DevilRace.uasset', len(data))
+open('build/final-antiga/DevilRace.uexp', 'wb').write(data)
+off = patch_uasset('build/final-v8/DevilRace.uasset',
+                   os.path.getsize('build/final-v8/DevilRace.uexp'),
+                   'build/final-antiga/DevilRace.uasset', len(data))
 register('DevilRace', r'Common\DevilRace', data,
          {'entries': 53, 'injetados': 6,
           'racas_novas': ['Sagrado', 'Tenma', 'Onmyo', 'Invocador',
@@ -272,12 +272,12 @@ register('DevilRace', r'Common\DevilRace', data,
 # ---------- GardenSpeech: cópia da v8 ----------
 for g in GARDEN:
     for ext in ('uexp', 'uasset'):
-        shutil.copyfile(f'final-v8/GardenSpeech/{g}.{ext}',
-                        f'final-antiga/GardenSpeech/{g}.{ext}')
-    _, es, _ = parse(f'final-antiga/GardenSpeech/{g}.uexp',
+        shutil.copyfile(f'build/final-v8/GardenSpeech/{g}.{ext}',
+                        f'build/final-antiga/GardenSpeech/{g}.{ext}')
+    _, es, _ = parse(f'build/final-antiga/GardenSpeech/{g}.uexp',
                      validate_size=False)
     register(g, 'Garden\\SpeechType\\' + g,
-             open(f'final-antiga/GardenSpeech/{g}.uexp', 'rb').read(),
+             open(f'build/final-antiga/GardenSpeech/{g}.uexp', 'rb').read(),
              {'entries': len(es), 'injetados': 1, 'copia_v8': True})
 
 # ---------------- Validações completas ----------------
@@ -290,8 +290,8 @@ CHECKS = [(t, f'antiga-en/{t}.uexp', f'oficial-pt/{t}.uexp')
 for table, old_path, pt_path in CHECKS:
     is_garden = table in GARDEN
     sub = 'GardenSpeech/' if is_garden else ''
-    raw = open(f'final-antiga/{sub}{table}.uexp', 'rb').read()
-    _, fin, _ = parse(f'final-antiga/{sub}{table}.uexp',
+    raw = open(f'build/final-antiga/{sub}{table}.uexp', 'rb').read()
+    _, fin, _ = parse(f'build/final-antiga/{sub}{table}.uexp',
                       validate_size=not is_garden)
     _, old, _ = parse(old_path, validate_size=not is_garden)
     pt_raw, pt, _ = parse(pt_path, validate_size=not is_garden)
@@ -323,9 +323,9 @@ for table, old_path, pt_path in CHECKS:
                          or fin[i]['hashfield'] != pt[i]['hashfield'])]
     assert not nat_diff, (table, nat_diff[:10])
     # SerialSize + FNames dentro do name map
-    u = open(f'final-antiga/{sub}{table}.uasset', 'rb').read()
+    u = open(f'build/final-antiga/{sub}{table}.uasset', 'rb').read()
     assert struct.pack('<q', len(raw) - 4) in u, table
-    names = name_map(f'final-antiga/{sub}{table}.uasset')
+    names = name_map(f'build/final-antiga/{sub}{table}.uasset')
     fnames = TagParser(raw, names).run()
     bad = [(pos, idx, num, kind) for pos, idx, num, kind in fnames
            if not 0 <= idx < len(names)]
@@ -337,38 +337,38 @@ for table, old_path, pt_path in CHECKS:
           'FNames no mapa de', len(names), ', buracos 0')
 
 # conferências pontuais do recorte
-_, names_fin, _ = parse('final-antiga/CharacterName.uexp')
+_, names_fin, _ = parse('build/final-antiga/CharacterName.uexp')
 assert names_fin[420]['text'].strip() == 'Yu Narukami'
 assert names_fin[545]['text'].strip() == 'Gorgon'
 assert not real(names_fin[1046]['text'])  # Holawaka não existe na antiga
-_, prof_fin, _ = parse('final-antiga/DevilProfile.uexp')
+_, prof_fin, _ = parse('build/final-antiga/DevilProfile.uexp')
 assert not [i for i, e in enumerate(prof_fin)
             if 'Efeito em Cadeia' in e['text'] or 'Chain Effect' in e['text']]
-_, item_fin, _ = parse('final-antiga/ItemName.uexp')
+_, item_fin, _ = parse('build/final-antiga/ItemName.uexp')
 assert item_fin[414]['text'].strip() == 'Essência de Dante'
 assert item_fin[416]['text'].strip() == 'Essência de Tiamat'
 assert item_fin[615]['text'].strip() == 'Essência de Helel'
 assert not real(item_fin[114]['text'])  # Sudarshana não existe na antiga
-_, race_fin, _ = parse('final-antiga/DevilRace.uexp')
+_, race_fin, _ = parse('build/final-antiga/DevilRace.uexp')
 assert len(race_fin) == 53 and race_fin[52]['text'].strip() == 'Bruxa'
-_, skill_fin, _ = parse('final-antiga/SkillName.uexp')
+_, skill_fin, _ = parse('build/final-antiga/SkillName.uexp')
 assert len(skill_fin) == 950
 print('recortes conferidos: Yu/Gorgon, sem Chain Effect, essências da '
       'antiga, DevilRace 53 sem Reaper, SkillName 950')
 
 report['arquivos'] = {}
-for root, _, files in os.walk('final-antiga'):
+for root, _, files in os.walk('build/final-antiga'):
     for f in sorted(files):
         if f == 'build-info-antiga.json':
             continue
         p = os.path.join(root, f)
-        relp = os.path.relpath(p, 'final-antiga')
+        relp = os.path.relpath(p, 'build/final-antiga')
         report['arquivos'][relp] = {
             'size': os.path.getsize(p),
             'md5': hashlib.md5(open(p, 'rb').read()).hexdigest()}
         print(relp, report['arquivos'][relp]['size'],
               report['arquivos'][relp]['md5'])
 assert len(report['arquivos']) == 40, len(report['arquivos'])
-json.dump(report, open('final-antiga/build-info-antiga.json', 'w'),
+json.dump(report, open('build/final-antiga/build-info-antiga.json', 'w'),
           ensure_ascii=False, indent=1)
-print('final-antiga pronta e validada: 20 tabelas, 40 arquivos')
+print('build/final-antiga pronta e validada: 20 tabelas, 40 arquivos')

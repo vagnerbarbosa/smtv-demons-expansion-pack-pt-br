@@ -1,6 +1,6 @@
 # Inventário de tradução restante — Demon and Skill Expansion (SMT5V)
 Data: 2026-12-27. Decisão: traduzir TODOS os demons novos e skills.
-Método: parse hash+FString (inventario/parse_tabela.py), mod en vs pt oficial,
+Método: parse hash+FString (scripts/parse_tabela.py), mod en vs pt oficial,
 buraco = texto real no mod e NOT USED/placeholder/ausente no pt, por índice.
 Placeholder inclui `NOTUSED:...` sem espaço (SkillHelpMess).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera final-v5: lote 1 (DevilRace + ItemName + ItemHelpMess) + cópias v4.
+"""Gera build/final-v5: lote 1 (DevilRace + ItemName + ItemHelpMess) + cópias v4.
 
 Autorizado em 2026-12-27 ("pode comecar"), após inventário
 (inventario/INVENTARIO-2026-12-27.md). Mescla sobre a base pt oficial
@@ -28,9 +28,9 @@ Traduções (terminologia conferida nas tabelas pt oficiais):
 """
 import hashlib, json, os, re, shutil, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
-os.makedirs('final-v5', exist_ok=True)
+os.makedirs('build/final-v5', exist_ok=True)
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
 real = lambda t: bool(t.strip()) and not t.startswith('NOT USED')
 
@@ -96,7 +96,7 @@ def patch_uasset(table, new_uexp_size):
             if struct.unpack_from('<q', u, i)[0] == orig - 4]
     assert len(hits) == 1, (table, hits)
     struct.pack_into('<q', u, hits[0], new_uexp_size - 4)
-    open(f'final-v5/{table}.uasset', 'wb').write(bytes(u))
+    open(f'build/final-v5/{table}.uasset', 'wb').write(bytes(u))
     return hits[0]
 
 # idx -> (en esperado no mod, pt)
@@ -174,7 +174,7 @@ for table, trad in TRADUCOES.items():
         appended.append(i)
     # tail: o da base pt; se anexou, conferir que tails são equivalentes
     data = assemble(out_entries, tail, len(mod))
-    open(f'final-v5/{table}.uexp', 'wb').write(data)
+    open(f'build/final-v5/{table}.uexp', 'wb').write(data)
     report[table] = {
         'size': len(data), 'entries': len(mod), 'pt_entries': len(pt),
         'tail_pt': len(tail), 'tail_mod': len(mod_tail),
@@ -190,20 +190,20 @@ for table, trad in TRADUCOES.items():
 # cópias das 3 tabelas v4
 for table in ['CharacterName', 'DevilProfile', 'SkillName']:
     for ext in ['uexp', 'uasset']:
-        shutil.copyfile(f'final-v4/{table}.{ext}', f'final-v5/{table}.{ext}')
+        shutil.copyfile(f'build/final-v4/{table}.{ext}', f'build/final-v5/{table}.{ext}')
     report[table] = {'copia_v4': True,
-                     'size': os.path.getsize(f'final-v5/{table}.uexp')}
+                     'size': os.path.getsize(f'build/final-v5/{table}.uexp')}
 
 # ---------------- Validações ----------------
 for table, trad in TRADUCOES.items():
-    raw = open(f'final-v5/{table}.uexp', 'rb').read()
-    _, v5, _ = parse(f'final-v5/{table}.uexp')  # Size=55+payload em 100%
+    raw = open(f'build/final-v5/{table}.uexp', 'rb').read()
+    _, v5, _ = parse(f'build/final-v5/{table}.uexp')  # Size=55+payload em 100%
     _, pt_e, _ = parse(f'oficial-pt/{table}.uexp')
     _, mod_e, _ = parse(f'mod-en/{table}.uexp')
     assert struct.unpack_from('<q', raw, 16)[0] == len(raw) - 49
     assert struct.unpack_from('<q', raw, 53)[0] == len(raw) - 102
     assert struct.unpack_from('<i', raw, 33)[0] == len(v5) == len(mod_e)
-    u = open(f'final-v5/{table}.uasset', 'rb').read()
+    u = open(f'build/final-v5/{table}.uasset', 'rb').read()
     off = report[table]['uasset_serialsize_offset']
     assert struct.unpack_from('<q', u, off)[0] == len(raw) - 4
     buracos = [i for i in range(len(mod_e))
@@ -225,14 +225,14 @@ for table, trad in TRADUCOES.items():
     print(table, 'validado: entradas', len(v5), 'diffs vs pt', diffs,
           'buracos', len(buracos))
 
-for f in sorted(os.listdir('final-v5')):
-    p = f'final-v5/{f}'
+for f in sorted(os.listdir('build/final-v5')):
+    p = f'build/final-v5/{f}'
     report.setdefault('arquivos', {})[f] = {
         'size': os.path.getsize(p),
         'md5': hashlib.md5(open(p, 'rb').read()).hexdigest(),
     }
     print(f, report['arquivos'][f]['size'], report['arquivos'][f]['md5'])
 
-json.dump(report, open('final-v5/build-info-v5.json', 'w'),
+json.dump(report, open('build/final-v5/build-info-v5.json', 'w'),
           ensure_ascii=False, indent=1)
-print('final-v5 pronta e validada')
+print('build/final-v5 pronta e validada')

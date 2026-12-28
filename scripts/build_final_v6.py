@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Gera final-v6: tradução completa restante (autorizado
+"""Gera build/final-v6: tradução completa restante (autorizado
 2026-12-27: "Corrige e já segue para o próximo lote. Traduz logo tudo").
 
 Entradas:
-- final-v5/ como base das tabelas já prontas (CharacterName, DevilRace,
+- build/final-v5/ como base das tabelas já prontas (CharacterName, DevilRace,
   ItemHelpMess copiadas; DevilProfile e SkillName recebem as traduções
   restantes sobre a v5).
 - ItemName reconstruída da base oficial pt com as traduções da v5 e a
   correção "Essência de Albiont" -> "Essência de Albion" (índice 416).
-- traducoes-v6/*.json: perfis-lote1..6 (263 DevilProfile),
+- traducoes/v6/*.json: perfis-lote1..6 (263 DevilProfile),
   skillname.json (215 SkillName 950+), skillhelp-parte1/2 (371
   SkillHelpMess), loading-garden.json (45 LoadingMess + 13 GardenSpeech
   índice 0 = cópia do pt oficial índice 2).
@@ -22,9 +22,9 @@ quando não cabe; cabeçalho offsets 16/53, contagem offset 33 ao anexar
 """
 import hashlib, json, os, re, shutil, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
-os.makedirs('final-v6/GardenSpeech', exist_ok=True)
+os.makedirs('build/final-v6/GardenSpeech', exist_ok=True)
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
 PH = re.compile(r'^(NOT ?USED|.*_ID_\d+.*|.*_NAME_\d+$|DUMMY)', re.I)
 real = lambda t: bool(t.strip()) and not PH.match(t.strip())
@@ -120,7 +120,7 @@ def build(base_entries, base_tail, mod_entries, translations, count_override=Non
 def load_trad(files, table):
     trad = {}
     for f in files:
-        d = json.load(open(f'traducoes-v6/{f}'))
+        d = json.load(open(f'traducoes/v6/{f}'))
         for idx, v in d[table].items():
             i = int(idx)
             if i in trad:
@@ -162,9 +162,9 @@ def register(table, data, extra):
 # ---------- cópias v5 ----------
 for table in ['CharacterName', 'DevilRace', 'ItemHelpMess']:
     for ext in ['uexp', 'uasset']:
-        shutil.copyfile(f'final-v5/{table}.{ext}', f'final-v6/{table}.{ext}')
-    _, e, _ = parse(f'final-v6/{table}.uexp')
-    register(table, open(f'final-v6/{table}.uexp', 'rb').read(),
+        shutil.copyfile(f'build/final-v5/{table}.{ext}', f'build/final-v6/{table}.{ext}')
+    _, e, _ = parse(f'build/final-v6/{table}.uexp')
+    register(table, open(f'build/final-v6/{table}.uexp', 'rb').read(),
              {'copia_v5': True, 'entries': len(e), 'traduzidos': 0})
 
 # ---------- ItemName: v5 + correção Albion ----------
@@ -188,38 +188,38 @@ assert hole == sorted(ITEM_TRAD), hole
 for i, (en, _) in ITEM_TRAD.items():
     assert mod[i]['text'] == en
 data, slot, livre, app = build(pt, tail, mod, {i: v[1] for i, v in ITEM_TRAD.items()})
-open('final-v6/ItemName.uexp', 'wb').write(data)
+open('build/final-v6/ItemName.uexp', 'wb').write(data)
 off = patch_uasset('oficial-pt/ItemName.uasset', os.path.getsize('oficial-pt/ItemName.uexp'),
-                   'final-v6/ItemName.uasset', len(data))
+                   'build/final-v6/ItemName.uasset', len(data))
 register('ItemName', data, {'entries': len(mod), 'traduzidos': len(ITEM_TRAD),
                             'slot_exato': slot, 'comprimento_livre': livre,
                             'correcao_albion_idx': 416, 'uasset_serialsize_offset': off})
 
 # ---------- DevilProfile: 263 perfis sobre a v5 ----------
 trad = load_trad([f'perfis-lote{n}.json' for n in range(1, 7)], 'DevilProfile')
-_, base, tail = parse('final-v5/DevilProfile.uexp')
-_, mod, _ = parse('DevilProfile.uexp')
+_, base, tail = parse('build/final-v5/DevilProfile.uexp')
+_, mod, _ = parse('mod-en/DevilProfile.uexp')
 _, pt, _ = parse('oficial-pt/DevilProfile.uexp')
 check_en(trad, mod, 'DevilProfile')
 assert len(trad) == 263, len(trad)
 data, slot, livre, app = build(base, tail, mod, {i: v['pt'] for i, v in trad.items()})
-open('final-v6/DevilProfile.uexp', 'wb').write(data)
+open('build/final-v6/DevilProfile.uexp', 'wb').write(data)
 off = patch_uasset('oficial-pt/DevilProfile.uasset', os.path.getsize('oficial-pt/DevilProfile.uexp'),
-                   'final-v6/DevilProfile.uasset', len(data))
+                   'build/final-v6/DevilProfile.uasset', len(data))
 register('DevilProfile', data, {'entries': len(base), 'traduzidos': len(trad),
                                 'slot_exato': len(slot), 'comprimento_livre': len(livre),
                                 'uasset_serialsize_offset': off})
 
 # ---------- SkillName: 215 nomes sobre a v5 ----------
 trad = load_trad(['skillname.json'], 'SkillName')
-_, base, tail = parse('final-v5/SkillName.uexp')
-_, mod, _ = parse('SkillName.uexp')
+_, base, tail = parse('build/final-v5/SkillName.uexp')
+_, mod, _ = parse('mod-en/SkillName.uexp')
 check_en(trad, mod, 'SkillName')
 assert len(trad) == 215, len(trad)
 data, slot, livre, app = build(base, tail, mod, {i: v['pt'] for i, v in trad.items()})
-open('final-v6/SkillName.uexp', 'wb').write(data)
+open('build/final-v6/SkillName.uexp', 'wb').write(data)
 off = patch_uasset('oficial-pt/SkillName.uasset', os.path.getsize('oficial-pt/SkillName.uexp'),
-                   'final-v6/SkillName.uasset', len(data))
+                   'build/final-v6/SkillName.uasset', len(data))
 register('SkillName', data, {'entries': len(base), 'traduzidos': len(trad),
                              'slot_exato': len(slot), 'comprimento_livre': len(livre),
                              'uasset_serialsize_offset': off})
@@ -233,16 +233,16 @@ assert len(trad) == 371, len(trad)
 hole = [i for i in range(len(mod)) if real(mod[i]['text']) and (i >= len(pt) or not real(pt[i]['text']))]
 assert hole == sorted(trad), (len(hole), len(trad))
 data, slot, livre, app = build(pt, mod_tail, mod, {i: v['pt'] for i, v in trad.items()})
-open('final-v6/SkillHelpMess.uexp', 'wb').write(data)
+open('build/final-v6/SkillHelpMess.uexp', 'wb').write(data)
 off = patch_uasset('oficial-pt/SkillHelpMess.uasset', os.path.getsize('oficial-pt/SkillHelpMess.uexp'),
-                   'final-v6/SkillHelpMess.uasset', len(data))
+                   'build/final-v6/SkillHelpMess.uasset', len(data))
 register('SkillHelpMess', data, {'entries': len(mod), 'pt_entries': len(pt),
                                  'traduzidos': len(trad), 'anexadas': len(app),
                                  'slot_exato': len(slot), 'comprimento_livre': len(livre),
                                  'uasset_serialsize_offset': off})
 
 # ---------- LoadingMess ----------
-lg = json.load(open('traducoes-v6/loading-garden.json'))
+lg = json.load(open('traducoes/v6/loading-garden.json'))
 trad = {int(i): v for i, v in lg['LoadingMess'].items()}
 _, pt, tail = parse('oficial-pt/LoadingMess.uexp')
 _, mod, _ = parse('mod-en/LoadingMess.uexp')
@@ -251,9 +251,9 @@ assert len(trad) == 45, len(trad)
 hole = [i for i in range(len(mod)) if real(mod[i]['text']) and (i >= len(pt) or not real(pt[i]['text']))]
 assert hole == sorted(trad), (len(hole), len(trad))
 data, slot, livre, app = build(pt, tail, mod, {i: v['pt'] for i, v in trad.items()})
-open('final-v6/LoadingMess.uexp', 'wb').write(data)
+open('build/final-v6/LoadingMess.uexp', 'wb').write(data)
 off = patch_uasset('oficial-pt/LoadingMess.uasset', os.path.getsize('oficial-pt/LoadingMess.uexp'),
-                   'final-v6/LoadingMess.uasset', len(data))
+                   'build/final-v6/LoadingMess.uasset', len(data))
 register('LoadingMess', data, {'entries': max(len(pt), len(mod)), 'traduzidos': len(trad),
                                'anexadas': app, 'slot_exato': len(slot),
                                'comprimento_livre': len(livre),
@@ -273,10 +273,10 @@ for name, entries_trad in sorted(garden.items()):
     # 008_Girl: pt oficial fundiu mod 75+76 (pt 103 vs mod 104 entradas);
     # não anexar além da base pt, só injetar o índice 0.
     data, slot, livre, app = build(pt, tail, mod[:len(pt)], {i: v['pt'] for i, v in trad.items()}, count_override=msg_count)
-    open(f'final-v6/GardenSpeech/{name}.uexp', 'wb').write(data)
+    open(f'build/final-v6/GardenSpeech/{name}.uexp', 'wb').write(data)
     off = patch_uasset(f'oficial-pt/GardenSpeech/{name}.uasset',
                        os.path.getsize(f'oficial-pt/GardenSpeech/{name}.uexp'),
-                       f'final-v6/GardenSpeech/{name}.uasset', len(data))
+                       f'build/final-v6/GardenSpeech/{name}.uasset', len(data))
     PAK[name] = 'Garden\\SpeechType\\' + name
     register(name, data, {'entries': len(pt), 'mensagens': msg_count, 'traduzidos': len(trad),
                           'anexadas': app, 'uasset_serialsize_offset': off})
@@ -284,15 +284,15 @@ for name, entries_trad in sorted(garden.items()):
 # ---------------- Validações ----------------
 # (tabela, caminho v6, caminho mod en, caminho pt oficial ou None)
 CHECKS = [
-    ('CharacterName', 'final-v6/CharacterName.uexp', 'final/CharacterName.uexp', 'oficial-pt/CharacterName.uexp'),
-    ('DevilRace', 'final-v6/DevilRace.uexp', 'mod-en/DevilRace.uexp', 'oficial-pt/DevilRace.uexp'),
-    ('ItemName', 'final-v6/ItemName.uexp', 'mod-en/ItemName.uexp', 'oficial-pt/ItemName.uexp'),
-    ('ItemHelpMess', 'final-v6/ItemHelpMess.uexp', 'mod-en/ItemHelpMess.uexp', 'oficial-pt/ItemHelpMess.uexp'),
-    ('DevilProfile', 'final-v6/DevilProfile.uexp', 'DevilProfile.uexp', 'oficial-pt/DevilProfile.uexp'),
-    ('SkillName', 'final-v6/SkillName.uexp', 'SkillName.uexp', 'oficial-pt/SkillName.uexp'),
-    ('SkillHelpMess', 'final-v6/SkillHelpMess.uexp', 'mod-en/SkillHelpMess.uexp', 'oficial-pt/SkillHelpMess.uexp'),
-    ('LoadingMess', 'final-v6/LoadingMess.uexp', 'mod-en/LoadingMess.uexp', 'oficial-pt/LoadingMess.uexp'),
-] + [(name, f'final-v6/GardenSpeech/{name}.uexp', f'mod-en/GardenSpeech/{name}.uexp',
+    ('CharacterName', 'build/final-v6/CharacterName.uexp', 'mod-en/CharacterName.uexp', 'oficial-pt/CharacterName.uexp'),
+    ('DevilRace', 'build/final-v6/DevilRace.uexp', 'mod-en/DevilRace.uexp', 'oficial-pt/DevilRace.uexp'),
+    ('ItemName', 'build/final-v6/ItemName.uexp', 'mod-en/ItemName.uexp', 'oficial-pt/ItemName.uexp'),
+    ('ItemHelpMess', 'build/final-v6/ItemHelpMess.uexp', 'mod-en/ItemHelpMess.uexp', 'oficial-pt/ItemHelpMess.uexp'),
+    ('DevilProfile', 'build/final-v6/DevilProfile.uexp', 'mod-en/DevilProfile.uexp', 'oficial-pt/DevilProfile.uexp'),
+    ('SkillName', 'build/final-v6/SkillName.uexp', 'mod-en/SkillName.uexp', 'oficial-pt/SkillName.uexp'),
+    ('SkillHelpMess', 'build/final-v6/SkillHelpMess.uexp', 'mod-en/SkillHelpMess.uexp', 'oficial-pt/SkillHelpMess.uexp'),
+    ('LoadingMess', 'build/final-v6/LoadingMess.uexp', 'mod-en/LoadingMess.uexp', 'oficial-pt/LoadingMess.uexp'),
+] + [(name, f'build/final-v6/GardenSpeech/{name}.uexp', f'mod-en/GardenSpeech/{name}.uexp',
       f'oficial-pt/GardenSpeech/{name}.uexp') for name in sorted(garden)]
 
 for table, v6_path, mod_path, pt_path in CHECKS:
@@ -321,9 +321,9 @@ for table, v6_path, mod_path, pt_path in CHECKS:
     assert not buracos, (table, buracos[:10])
     # nativos pt byte a byte onde pt é real; DevilProfile/SkillName já
     # traziam da v5 traduções sobre índices nativos (Chain Effect etc.),
-    # então nelas o diff válido é só vs final-v5 nos índices traduzidos.
+    # então nelas o diff válido é só vs build/final-v5 nos índices traduzidos.
     if table in ('DevilProfile', 'SkillName'):
-        _, base_e, _ = parse(f'final-v5/{table}.uexp')
+        _, base_e, _ = parse(f'build/final-v5/{table}.uexp')
         if table == 'DevilProfile':
             expected = set(load_trad([f'perfis-lote{n}.json' for n in range(1, 7)], table))
         else:
@@ -359,18 +359,18 @@ for table, v6_path, mod_path, pt_path in CHECKS:
     print(table, 'validado:', len(v6), 'entradas, buracos 0, nativos pt intactos')
 
 # Albion conferida
-_, item6, _ = parse('final-v6/ItemName.uexp')
+_, item6, _ = parse('build/final-v6/ItemName.uexp')
 assert item6[416]['text'].rstrip() == 'Essência de Albion', item6[416]['text']
 print('ItemName 416 =', item6[416]['text'].rstrip())
 
 report['arquivos'] = {}
-for root, _, files in os.walk('final-v6'):
+for root, _, files in os.walk('build/final-v6'):
     for f in sorted(files):
         p = os.path.join(root, f)
-        rel = os.path.relpath(p, 'final-v6')
+        rel = os.path.relpath(p, 'build/final-v6')
         report['arquivos'][rel] = {'size': os.path.getsize(p),
                                    'md5': hashlib.md5(open(p, 'rb').read()).hexdigest()}
         print(rel, report['arquivos'][rel]['size'], report['arquivos'][rel]['md5'])
 
-json.dump(report, open('final-v6/build-info-v6.json', 'w'), ensure_ascii=False, indent=1)
-print('final-v6 pronta e validada')
+json.dump(report, open('build/final-v6/build-info-v6.json', 'w'), ensure_ascii=False, indent=1)
+print('build/final-v6 pronta e validada')

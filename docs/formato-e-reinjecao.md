@@ -51,7 +51,7 @@
 - Fato técnico registrado: nossa entrada 1046 é idêntica à do mod en exceto o hash; o label `NotUsed_CHR_NAME_*` aparece em todos os 290 nomes mod-only. A premissa "funciona em inglês" nunca foi confirmada em jogo. Testes futuros possíveis: hash do mod só na 1046; troca de label para genérico `CHR_NAME_1046`; CharacterName en inteira sob pt com pak verificado presente.
 
 ## V5–V7: tradução completa das 21 tabelas (2026-12-27)
-- Inventário completo (inventario/INVENTARIO-2026-12-27.md): comparadas as 37 tabelas do mod en com a BinTable pt oficial inteira exportada via FModel. Buraco = texto real no mod e NOT USED/ausente no pt. 20 tabelas têm buraco zero (missão, fala de NPC/navegador, tutorial já cobertos pelo pt oficial).
+- Inventário completo (docs/inventario-tabelas.md): comparadas as 37 tabelas do mod en com a BinTable pt oficial inteira exportada via FModel. Buraco = texto real no mod e NOT USED/ausente no pt. 20 tabelas têm buraco zero (missão, fala de NPC/navegador, tutorial já cobertos pelo pt oficial).
 - V5 (build_final_v5.py): DevilRace (7 raças: 3 injetadas + 4 anexadas, contagem 50 -> 54), ItemName (11) e ItemHelpMess (3), sobre a base v4.
 - V6 (build_final_v6.py, traducoes-v6/): 263 perfis DevilProfile restantes (total 329 traduzidos), 215 nomes SkillName das entradas anexadas 950+ (total de nomes novos traduzidos: 156 + 215, além dos 70 da v3), 371 descrições SkillHelpMess (tabela nova no pak; anexa 950 -> 2000 como a SkillName), 45 LoadingMess, 13 GardenSpeech (índice 0 = cópia da tradução oficial do índice 2) e correção "Essência de Albion". Pak filho com 21 tabelas.
 - A v6 crashou ao abrir o jogo. Isolamento (tirar a SkillHelpMess fez o jogo abrir e carregar o save) confirmou a culpada.

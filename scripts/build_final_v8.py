@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Gera final-v8 a partir da final-v7 (validada em jogo 2026-12-27).
+"""Gera build/final-v8 a partir da build/final-v7 (validada em jogo 2026-12-27).
 
 Correções de texto autorizadas após a auditoria após a auditoria
 (auditoria-155-demonios.md): só DevilProfile e CharacterName mudam;
 as outras 19 tabelas são cópia byte a byte da v7. Sem lore inventada:
 cada texto novo resume fatos da Megami Tensei Wiki (fontes no
-build-info-v8.json / correcoes-v8.json). Quem não tem perfil
+build-info-v8.json / traducoes/correcoes-v8.json). Quem não tem perfil
 (Sheeva, Marici, Samyaza, Sobek, Kaiming Shou, Pixie A, Angel 1011,
 Lost Name/Tadano "???") fica como está.
 
@@ -16,7 +16,7 @@ slot (padding de espaços, como na v4/v7).
 """
 import hashlib, json, os, re, shutil, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
 
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
@@ -46,7 +46,7 @@ for _g in GARDEN:
     PAK[_g] = 'Garden\\SpeechType\\' + _g
 PAK_PREFIX = r'Project\Content\L10N\pt\Blueprints\Gamedata\BinTable' + '\\'
 
-def rel(table, ext, version='final-v8'):
+def rel(table, ext, version='build/final-v8'):
     sub = 'GardenSpeech/' if table in GARDEN else ''
     return f'{version}/{sub}{table}.{ext}'
 
@@ -203,7 +203,7 @@ class TagParser:
         return self.fnames
 
 # ---------------- correções ----------------
-# Fontes (Megami Tensei Wiki) registradas em correcoes-v8.json.
+# Fontes (Megami Tensei Wiki) registradas em traducoes/correcoes-v8.json.
 PROFILE_FIXES = {
     # Perfil era o compêndio do Satan; Helel = forma angelical de
     # Lucifer na série Persona, "estrela da manhã" / portador da luz.
@@ -304,19 +304,19 @@ NAME_FIXES = {
 }
 
 # ---------------- cópia v7 -> v8 e patch ----------------
-os.makedirs('final-v8/GardenSpeech', exist_ok=True)
+os.makedirs('build/final-v8/GardenSpeech', exist_ok=True)
 for table in TABLES + GARDEN:
     for ext in ('uexp', 'uasset'):
-        shutil.copyfile(rel(table, ext, 'final-v7'), rel(table, ext))
+        shutil.copyfile(rel(table, ext, 'build/final-v7'), rel(table, ext))
 
-report = {'base': 'final-v7', 'correcoes': {}, 'tabelas': {}}
+report = {'base': 'build/final-v7', 'correcoes': {}, 'tabelas': {}}
 
 old_profiles = patch_table('DevilProfile', PROFILE_FIXES)
 report['correcoes']['DevilProfile'] = {
     str(i): {'antes': old_profiles[i], 'depois': PROFILE_FIXES[i]}
     for i in sorted(PROFILE_FIXES)}
 
-_, v7_names, _ = parse_entries(rel('CharacterName', 'uexp', 'final-v7'))
+_, v7_names, _ = parse_entries(rel('CharacterName', 'uexp', 'build/final-v7'))
 name_repl = {}
 for i, new in NAME_FIXES.items():
     slot = len(v7_names[i]['text'])
@@ -359,12 +359,12 @@ print('sem perfil/???/Sheeva: intactos')
 
 # ---------------- Validações completas (padrão v7) ----------------
 CHECKS = [
-    ('CharacterName', 'final/CharacterName.uexp', 'oficial-pt/CharacterName.uexp'),
+    ('CharacterName', 'mod-en/CharacterName.uexp', 'oficial-pt/CharacterName.uexp'),
     ('DevilRace', 'mod-en/DevilRace.uexp', 'oficial-pt/DevilRace.uexp'),
     ('ItemName', 'mod-en/ItemName.uexp', 'oficial-pt/ItemName.uexp'),
     ('ItemHelpMess', 'mod-en/ItemHelpMess.uexp', 'oficial-pt/ItemHelpMess.uexp'),
-    ('DevilProfile', 'DevilProfile.uexp', 'oficial-pt/DevilProfile.uexp'),
-    ('SkillName', 'SkillName.uexp', 'oficial-pt/SkillName.uexp'),
+    ('DevilProfile', 'mod-en/DevilProfile.uexp', 'oficial-pt/DevilProfile.uexp'),
+    ('SkillName', 'mod-en/SkillName.uexp', 'oficial-pt/SkillName.uexp'),
     ('SkillHelpMess', 'mod-en/SkillHelpMess.uexp', 'oficial-pt/SkillHelpMess.uexp'),
     ('LoadingMess', 'mod-en/LoadingMess.uexp', 'oficial-pt/LoadingMess.uexp'),
 ] + [(g, f'mod-en/GardenSpeech/{g}.uexp', f'oficial-pt/GardenSpeech/{g}.uexp')
@@ -374,7 +374,7 @@ for table, mod_path, pt_path in CHECKS:
     is_garden = table in GARDEN
     raw = open(rel(table, 'uexp'), 'rb').read()
     _, v8, _ = parse_entries(rel(table, 'uexp'), validate_size=not is_garden)
-    _, v7, _ = parse_entries(rel(table, 'uexp', 'final-v7'),
+    _, v7, _ = parse_entries(rel(table, 'uexp', 'build/final-v7'),
                              validate_size=not is_garden)
     _, mod_e, _ = parse_entries(mod_path, validate_size=not is_garden)
     pt_raw, pt_e, _ = parse_entries(pt_path, validate_size=not is_garden)
@@ -409,7 +409,7 @@ for table, mod_path, pt_path in CHECKS:
     # porque perfis nativos com Chain Effect já foram sobrescritos
     # nas versões anteriores validadas em jogo
     if table in ('DevilProfile', 'SkillName'):
-        _, base_e, _ = parse_entries(f'final-v5/{table}.uexp')
+        _, base_e, _ = parse_entries(f'build/final-v5/{table}.uexp')
         diffs5 = [i for i in range(len(base_e))
                   if v8[i]['textfield'] != base_e[i]['textfield']
                   or v8[i]['hashfield'] != base_e[i]['hashfield']]
@@ -417,10 +417,10 @@ for table, mod_path, pt_path in CHECKS:
             expected5 = set(PROFILE_FIXES)
             for n in range(1, 7):
                 expected5 |= {int(i) for i in
-                              json.load(open(f'traducoes-v6/perfis-lote{n}.json'))[table]}
+                              json.load(open(f'traducoes/v6/perfis-lote{n}.json'))[table]}
         else:
             expected5 = {int(i) for i in
-                         json.load(open('traducoes-v6/skillname.json'))[table]}
+                         json.load(open('traducoes/v6/skillname.json'))[table]}
         assert set(diffs5) <= expected5, (table, diffs5[:10])
     else:
         nat_diff = [i for i in range(len(pt_e)) if real(pt_e[i]['text'])
@@ -458,7 +458,7 @@ for table, mod_path, pt_path in CHECKS:
 changed = []
 for table in TABLES + GARDEN:
     for ext in ('uexp', 'uasset'):
-        a = open(rel(table, ext, 'final-v7'), 'rb').read()
+        a = open(rel(table, ext, 'build/final-v7'), 'rb').read()
         b = open(rel(table, ext), 'rb').read()
         if a != b:
             changed.append(f'{table}.{ext}')
@@ -471,20 +471,20 @@ _, item8, _ = parse_entries(rel('ItemName', 'uexp'))
 assert item8[416]['text'].rstrip() == 'Essência de Albion'
 
 report['arquivos'] = {}
-for root, _, files in os.walk('final-v8'):
+for root, _, files in os.walk('build/final-v8'):
     for f in sorted(files):
         if f == 'build-info-v8.json':
             continue
         p = os.path.join(root, f)
-        relp = os.path.relpath(p, 'final-v8')
+        relp = os.path.relpath(p, 'build/final-v8')
         report['arquivos'][relp] = {
             'size': os.path.getsize(p),
             'md5': hashlib.md5(open(p, 'rb').read()).hexdigest()}
         print(relp, report['arquivos'][relp]['size'],
               report['arquivos'][relp]['md5'])
 
-json.dump(report, open('final-v8/build-info-v8.json', 'w'),
+json.dump(report, open('build/final-v8/build-info-v8.json', 'w'),
           ensure_ascii=False, indent=1)
-json.dump(report['correcoes'], open('correcoes-v8.json', 'w'),
+json.dump(report['correcoes'], open('traducoes/correcoes-v8.json', 'w'),
           ensure_ascii=False, indent=1)
-print('final-v8 pronta e validada')
+print('build/final-v8 pronta e validada')

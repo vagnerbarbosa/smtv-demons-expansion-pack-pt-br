@@ -1,38 +1,45 @@
-#!/usr/bin/env python3
-"""Gera final-v9/ (Sp014, 21 tabelas) e final-antiga-v2/ (versão
-antiga, 20 tabelas) corrigindo o overflow de texto nos perfis do
-compêndio, confirmado em jogo em 2026-12-27 (exemplo: Jack the
-Ripper, perfil vazando pra fora da caixa sem quebrar linha).
+"""Gera build/final-v10/ (Sp014, 21 tabelas) e build/final-antiga-v3/ (versão
+antiga, 20 tabelas) apertando a quebra de linha dos perfis do
+compêndio. A v9 (limite 40 caracteres, requebra em 34) foi validada
+em jogo em 2026-12-27: 99% certo, mas alguns perfis
+ainda escapavam pouca coisa da caixa (fotos: Remiel, primeira linha
+"Um dos sete arcanjos que servem a Deus." com 39 caracteres
+encostando/escapando; Koppa Tengu com linhas longas escapando à
+direita).
 
-Regra de quebra (evidência nas tabelas):
-- DevilProfile pt oficial: 314 perfis, TODOS com \\n explícito,
-  linhas de até 40 caracteres (99% <= 34, mediana 31). A caixa do
-  compêndio NÃO quebra sozinha: depende do \\n do texto.
-- DevilProfile en do mod: idem, linhas até 46 (típico 35-38).
-- Nossas traduções (v8/antiga) tinham parágrafos inteiros numa
-  linha só (até 660 caracteres) -> overflow confirmado em jogo.
-Correção: só DevilProfile muda. Todo segmento (linha) com mais de
-40 caracteres — limite seguro = máximo do pt oficial — é
-requebrado em linhas de até 34 (estilo/p99 do pt oficial), sem
-mudar o texto além das quebras e dos espaços junto a elas.
-Parágrafos (\\n\\n) e linhas já dentro do limite ficam intactos.
+Calibração v10 (fonte proporcional: contar caracteres não basta):
+larguras medidas com as métricas da Noto Sans (advance por
+caractere, em em; tabela embutida abaixo), aproximação da fonte
+do jogo:
+- Remiel, linha que escapa: 39 caracteres, 19,59 em.
+- Koppa Tengu, linha que escapa: 37 caracteres, 18,59 em
+  (perfil nativo do pt oficial: até o oficial escapa às vezes;
+  a maior largura oficial é 19,03 em, 99% das linhas <= 18,04 em,
+  mediana 15,19 em).
+- Linhas de 34 caracteres do oficial cabem, mas uma linha de
+  34 caracteres largos chega a 19,12 em nos nossos perfis: o
+  teto de caracteres sozinho não protege.
+Regra adotada, só nos perfis TRADUZIDOS (texto diferente do pt
+oficial; nativos ficam byte a byte como a Atlus fez): requebrar
+cada parágrafo inteiro (linhas unidas, quebras refeitas) com
+largura máxima de 17,6 em E no máximo 34 caracteres por linha —
+margem de ~5% abaixo da menor largura que escapou nas fotos
+(18,59 em) e abaixo do p99 oficial (18,04 em). Cabeçalhos de
+"Efeito em Cadeia:" (duas primeiras linhas terminadas em ":")
+e os parágrafos (\\n\\n) são preservados. Sem mudar o texto além
+de quebras e espaços junto a elas.
 
-Outras tabelas de texto longo, conferidas e SEM correção:
-- SkillHelpMess/ItemHelpMess: nenhum \\n em pt oficial, mod en ou
-  tradução (linhas únicas de até 163/131 no pt oficial) -> a UI
-  dessas descrições quebra sozinha; inserir \\n mudaria o layout.
-- LoadingMess: quebras explícitas, máximo 62 = máximo do pt
-  oficial nas duas builds.
-- GardenSpeech: quebras explícitas, linha visível máxima 67
-  (sem tags) = máximo do pt oficial nas duas builds.
+Outras tabelas: sem correção, como na v9 (SkillHelpMess/
+ItemHelpMess a UI quebra sozinha; LoadingMess/GardenSpeech
+dentro do máximo oficial).
 
 Mecânica: comprimento livre com Size em offset_hash-31 =
 55+payload, cabeçalho offsets 16/53 e SerialSize recalculados
 (técnica validada em jogo desde a v3).
 """
-import hashlib, json, os, re, shutil, struct, textwrap
+import hashlib, json, os, re, shutil, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
 
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
@@ -40,8 +47,13 @@ PH = re.compile(r'^(NOT ?USED|.*_ID_\d+.*|.*_NAME_\d+$|DUMMY)', re.I)
 real = lambda t: bool(t.strip()) and not PH.match(t.strip())
 TAG = re.compile(r'<[^>]*>')
 
-LIMITE_SEGURO = 40   # maior linha do DevilProfile pt oficial
-LARGURA_QUEBRA = 34  # p99/estilo do DevilProfile pt oficial
+LARGURA_MAX_EM = 17.6  # teto de largura (Noto Sans, em)
+MAX_CARACTERES = 34    # teto de caracteres por linha
+# Advance por caractere da Noto Sans (em), medido com PIL
+# ImageFont.getlength a 1000pt / 1000 para todo caractere que
+# aparece nos perfis das duas builds.
+LARGURAS = {" ": 0.26, "!": 0.269, "\"": 0.408, "%": 0.831, "'": 0.225, "(": 0.3, ")": 0.3, "+": 0.572, ",": 0.268, "-": 0.322, ".": 0.268, "/": 0.372, "0": 0.572, "1": 0.572, "2": 0.572, "3": 0.572, "4": 0.572, "5": 0.572, "6": 0.572, "7": 0.572, "8": 0.572, "9": 0.572, ":": 0.268, ";": 0.268, "?": 0.434, "A": 0.639, "B": 0.65, "C": 0.632, "D": 0.73, "E": 0.556, "F": 0.519, "G": 0.728, "H": 0.741, "I": 0.339, "J": 0.273, "K": 0.619, "L": 0.524, "M": 0.907, "N": 0.76, "O": 0.781, "P": 0.605, "Q": 0.781, "R": 0.622, "S": 0.549, "T": 0.556, "U": 0.731, "V": 0.6, "W": 0.93, "X": 0.586, "Y": 0.566, "Z": 0.572, "_": 0.444, "a": 0.561, "b": 0.615, "c": 0.48, "d": 0.615, "e": 0.564, "f": 0.344, "g": 0.615, "h": 0.618, "i": 0.258, "j": 0.258, "k": 0.534, "l": 0.258, "m": 0.935, "n": 0.618, "o": 0.605, "p": 0.615, "q": 0.615, "r": 0.413, "s": 0.479, "t": 0.361, "u": 0.618, "v": 0.508, "w": 0.786, "x": 0.529, "y": 0.51, "z": 0.47, "º": 0.376, "À": 0.639, "Á": 0.639, "É": 0.556, "Í": 0.339, "Ó": 0.781, "Ú": 0.731, "à": 0.561, "á": 0.561, "â": 0.561, "ã": 0.561, "æ": 0.864, "ç": 0.48, "è": 0.564, "é": 0.564, "ê": 0.564, "í": 0.258, "ð": 0.605, "ó": 0.605, "ô": 0.605, "õ": 0.605, "ö": 0.605, "ù": 0.618, "ú": 0.618, "ō": 0.605, "š": 0.479, "ṣ": 0.479, "–": 0.5, "—": 1.0, "“": 0.359, "”": 0.359}
+largura = lambda s: sum(LARGURAS.get(c, 0.6) for c in s)
 
 GARDEN = ['GardenSpeechMsg_001_Boy', 'GardenSpeechMsg_002_Young',
           'GardenSpeechMsg_003_Hero', 'GardenSpeechMsg_005_Gentle',
@@ -52,16 +64,16 @@ GARDEN = ['GardenSpeechMsg_001_Boy', 'GardenSpeechMsg_002_Young',
           'GardenSpeechMsg_014_Kaijin']
 
 BUILDS = [
-    {'src': 'final-v8', 'dst': 'final-v9',
+    {'src': 'build/final-v9', 'dst': 'build/final-v10',
      'tables': ['CharacterName', 'DevilRace', 'LoadingMess',
                 'DevilProfile', 'SkillName', 'SkillHelpMess',
                 'ItemName', 'ItemHelpMess'],
-     'info': 'build-info-v9.json'},
-    {'src': 'final-antiga', 'dst': 'final-antiga-v2',
+     'info': 'build-info-v10.json'},
+    {'src': 'build/final-antiga-v2', 'dst': 'build/final-antiga-v3',
      'tables': ['CharacterName', 'DevilRace', 'LoadingMess',
                 'DevilProfile', 'SkillName', 'SkillHelpMess',
                 'ItemName'],
-     'info': 'build-info-antiga-v2.json'},
+     'info': 'build-info-antiga-v3.json'},
 ]
 
 def rel(build_dir, table, ext):
@@ -217,15 +229,40 @@ class TagParser:
         return self.fnames
 
 def requebrar(text):
-    """Requebra só os segmentos acima do limite seguro."""
-    out = []
-    for seg in text.split('\n'):
-        if len(seg) > LIMITE_SEGURO:
-            out.extend(textwrap.wrap(
-                seg, LARGURA_QUEBRA, break_long_words=False,
-                break_on_hyphens=False))
+    """Requebra cada parágrafo por largura proporcional.
+
+    Linhas consecutivas de um parágrafo são unidas e as quebras
+    refeitas (greedy) respeitando LARGURA_MAX_EM e
+    MAX_CARACTERES. Linhas vazias (parágrafos) e os cabeçalhos
+    de "Efeito em Cadeia:" (duas primeiras linhas terminadas em
+    ":") ficam como estão.
+    """
+    out, buf = [], []
+    def flush():
+        if not buf:
+            return
+        cur = ''
+        for word in ' '.join(buf).split():
+            cand = (cur + ' ' + word).strip()
+            if cur and (largura(cand) > LARGURA_MAX_EM
+                        or len(cand) > MAX_CARACTERES):
+                out.append(cur)
+                cur = word
+            else:
+                cur = cand
+        if cur:
+            out.append(cur)
+        buf.clear()
+    for j, line in enumerate(text.split('\n')):
+        if not line.strip():
+            flush()
+            out.append('')
+        elif j < 2 and line.rstrip().endswith(':'):
+            flush()
+            out.append(line.rstrip())
         else:
-            out.append(seg)
+            buf.append(line.strip())
+    flush()
     return '\n'.join(out)
 
 def max_line(texts, strip_tags=False):
@@ -243,30 +280,47 @@ def max_line(texts, strip_tags=False):
 _, pt_prof, _ = parse_entries('oficial-pt/DevilProfile.uexp')
 pt_texts = [e['text'] for e in pt_prof if real(e['text'])]
 assert all('\n' in t for t in pt_texts)
-assert max_line(pt_texts) == LIMITE_SEGURO, max_line(pt_texts)
-print(f'DevilProfile pt oficial: {len(pt_texts)} perfis, todos com '
-      f'\\n, linha máxima {max_line(pt_texts)}')
+pt_larguras = sorted(largura(l) for t in pt_texts
+                     for l in t.split('\n') if l.strip())
+print(f'DevilProfile pt oficial: {len(pt_texts)} perfis, linha '
+      f'máxima {max_line(pt_texts)} caracteres / '
+      f'{pt_larguras[-1]:.2f} em, p99 '
+      f'{pt_larguras[int(0.99 * len(pt_larguras))]:.2f} em')
+# calibração das fotos de 2026-12-27 (v9 em jogo)
+assert largura('Um dos sete arcanjos que servem a Deus.') > 19.5
+assert largura('membro da raça tengu. Acredita-se que') > 18.5
+assert LARGURA_MAX_EM < 18.04  # abaixo do p99 oficial
 
 for build in BUILDS:
     src, dst, tables = build['src'], build['dst'], build['tables']
+    if not os.path.isdir(src):
+        print(f'{dst}: pulado (sem {src}/)')
+        continue
     os.makedirs(f'{dst}/GardenSpeech', exist_ok=True)
     for table in tables + GARDEN:
         for ext in ('uexp', 'uasset'):
             shutil.copyfile(rel(src, table, ext), rel(dst, table, ext))
 
     # ---- varredura DevilProfile ----
+    # traduzidos = texto diferente do pt oficial; nativos intactos
     _, entries, _ = parse_entries(rel(dst, 'DevilProfile', 'uexp'))
-    repl, antes_max = {}, {}
-    for i, e in enumerate(entries):
-        if not real(e['text']):
-            continue
-        m = max(len(l) for l in e['text'].split('\n'))
-        if m > LIMITE_SEGURO:
-            antes_max[i] = m
-            repl[i] = requebrar(e['text'])
+    traduzidos = [i for i, e in enumerate(entries)
+                  if real(e['text'])
+                  and e['text'] != pt_prof[i]['text']]
+    repl, antes_max, antes_larg = {}, {}, {}
+    for i in traduzidos:
+        antes_max[i] = max(len(l)
+                           for l in entries[i]['text'].split('\n'))
+        antes_larg[i] = max(largura(l)
+                            for l in entries[i]['text'].split('\n'))
+        novo = requebrar(entries[i]['text'])
+        if novo != entries[i]['text']:
+            repl[i] = novo
     old = patch_table(dst, 'DevilProfile', repl)
-    print(f'{dst}: {len(repl)} perfis requebrados '
-          f'(maior linha antes: {max(antes_max.values())})')
+    print(f'{dst}: {len(traduzidos)} perfis traduzidos, '
+          f'{len(repl)} requebrados (maior linha antes: '
+          f'{max(antes_max.values())} caracteres / '
+          f'{max(antes_larg.values()):.2f} em)')
 
     # ---- outras tabelas: mesmo padrão? ----
     outras = {}
@@ -293,15 +347,20 @@ for build in BUILDS:
     report = {
         'base': src,
         'regra': {
-            'limite_seguro': LIMITE_SEGURO,
-            'largura_quebra': LARGURA_QUEBRA,
-            'evidencia': 'DevilProfile pt oficial: todos os perfis '
-                         'com \\n explícito, linha máxima 40 '
-                         '(99% <= 34); caixa não quebra sozinha',
+            'largura_max_em': LARGURA_MAX_EM,
+            'max_caracteres': MAX_CARACTERES,
+            'evidencia': 'v9 em jogo (2026-12-27): Remiel 39 '
+                         'caracteres/19,59 em e Koppa Tengu 37/'
+                         '18,59 em escapam da caixa; pt oficial '
+                         'p99 18,04 em, máximo 19,03 em; teto '
+                         'adotado 17,6 em e 34 caracteres, só '
+                         'nos perfis traduzidos',
         },
+        'perfis_traduzidos': len(traduzidos),
         'perfis_corrigidos': len(repl),
         'indices_corrigidos': sorted(repl),
         'maior_linha_antes': max(antes_max.values()),
+        'maior_largura_antes_em': round(max(antes_larg.values()), 2),
         'outras_tabelas_sem_correcao': outras,
         'tabelas': {},
     }
@@ -332,13 +391,31 @@ for build in BUILDS:
             for i in diffs:
                 assert ' '.join(new_e[i]['text'].split()) == \
                     ' '.join(old_e[i]['text'].split()), i
-                assert max(len(l) for l in
-                           new_e[i]['text'].split('\n')) \
-                    <= LIMITE_SEGURO, i
-            assert 143 in repl  # Jack the Ripper, caso confirmado
-            report['maior_linha_depois'] = max_line(
-                [e['text'] for e in new_e])
-            assert report['maior_linha_depois'] <= LIMITE_SEGURO
+            # todo perfil traduzido dentro do teto (cabeçalhos
+            # de Efeito em Cadeia incluídos: são curtos)
+            for i in traduzidos:
+                for j, l in enumerate(
+                        new_e[i]['text'].split('\n')):
+                    # cabeçalho de Efeito em Cadeia pode passar
+                    # de 34 caracteres se couber na largura
+                    # (ex.: "Brasão da Ordem: Florescer
+                    # Glacial:", 35 caracteres / 16,67 em)
+                    if not (j < 2 and l.rstrip().endswith(':')):
+                        assert len(l) <= MAX_CARACTERES, (i, l)
+                    assert largura(l) <= LARGURA_MAX_EM + 1e-9, \
+                        (i, l, largura(l))
+            # nativos byte a byte como na base
+            for i in range(len(new_e)):
+                if i not in traduzidos:
+                    assert new_e[i]['text'] == old_e[i]['text'], i
+            if dst == 'build/final-v10':
+                assert 1061 in repl  # Remiel, foto de 2026-12-27
+            report['maior_linha_depois'] = max(
+                len(l) for i in traduzidos
+                for l in new_e[i]['text'].split('\n'))
+            report['maior_largura_depois_em'] = round(max(
+                largura(l) for i in traduzidos
+                for l in new_e[i]['text'].split('\n')), 2)
         else:
             assert not diffs, (table, diffs[:10])
         # hashes intactos, reais/placeholders intactos

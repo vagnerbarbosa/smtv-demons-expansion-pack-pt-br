@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera final-v7: corrige o crash da v6 (confirmado em jogo 2026-12-27:
+"""Gera build/final-v7: corrige o crash da v6 (confirmado em jogo 2026-12-27:
 sem SkillHelpMess o jogo abriu e carregou o save).
 
 Causa: as 1.050 entradas anexadas da SkillHelpMess vieram com prefixo do
@@ -32,7 +32,7 @@ NameProperty value, SoftObject path) está dentro do name map do
 """
 import hashlib, json, os, re, shutil, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
 
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
@@ -62,7 +62,7 @@ for _g in GARDEN:
     PAK[_g] = 'Garden\\SpeechType\\' + _g
 PAK_PREFIX = r'Project\Content\L10N\pt\Blueprints\Gamedata\BinTable' + '\\'
 
-def rel(table, ext, version='final-v7'):
+def rel(table, ext, version='build/final-v7'):
     sub = 'GardenSpeech/' if table in GARDEN else ''
     return f'{version}/{sub}{table}.{ext}'
 
@@ -191,12 +191,12 @@ class TagParser:
         return self.fnames
 
 # ---------------- cópia v6 -> v7 ----------------
-os.makedirs('final-v7/GardenSpeech', exist_ok=True)
+os.makedirs('build/final-v7/GardenSpeech', exist_ok=True)
 for table in TABLES + GARDEN:
     for ext in ('uexp', 'uasset'):
-        shutil.copyfile(rel(table, ext, 'final-v6'), rel(table, ext))
+        shutil.copyfile(rel(table, ext, 'build/final-v6'), rel(table, ext))
 
-report = {'base': 'final-v6', 'correcoes': {}, 'tabelas': {}}
+report = {'base': 'build/final-v6', 'correcoes': {}, 'tabelas': {}}
 
 # ---------------- SkillHelpMess: remapear anexadas + tail ----------------
 table = 'SkillHelpMess'
@@ -287,12 +287,12 @@ print(table, 'corrigida: 4 labels -> NotUsed_GROUP_ID_DUMMY_Number')
 
 # ---------------- Validações (v6 + FName em todas) ----------------
 CHECKS = [
-    ('CharacterName', 'final/CharacterName.uexp', 'oficial-pt/CharacterName.uexp'),
+    ('CharacterName', 'mod-en/CharacterName.uexp', 'oficial-pt/CharacterName.uexp'),
     ('DevilRace', 'mod-en/DevilRace.uexp', 'oficial-pt/DevilRace.uexp'),
     ('ItemName', 'mod-en/ItemName.uexp', 'oficial-pt/ItemName.uexp'),
     ('ItemHelpMess', 'mod-en/ItemHelpMess.uexp', 'oficial-pt/ItemHelpMess.uexp'),
-    ('DevilProfile', 'DevilProfile.uexp', 'oficial-pt/DevilProfile.uexp'),
-    ('SkillName', 'SkillName.uexp', 'oficial-pt/SkillName.uexp'),
+    ('DevilProfile', 'mod-en/DevilProfile.uexp', 'oficial-pt/DevilProfile.uexp'),
+    ('SkillName', 'mod-en/SkillName.uexp', 'oficial-pt/SkillName.uexp'),
     ('SkillHelpMess', 'mod-en/SkillHelpMess.uexp', 'oficial-pt/SkillHelpMess.uexp'),
     ('LoadingMess', 'mod-en/LoadingMess.uexp', 'oficial-pt/LoadingMess.uexp'),
 ] + [(g, f'mod-en/GardenSpeech/{g}.uexp', f'oficial-pt/GardenSpeech/{g}.uexp')
@@ -302,7 +302,7 @@ for table, mod_path, pt_path in CHECKS:
     is_garden = table in GARDEN
     raw = open(rel(table, 'uexp'), 'rb').read()
     _, v7, _ = parse_entries(rel(table, 'uexp'), validate_size=not is_garden)
-    _, v6, _ = parse_entries(rel(table, 'uexp', 'final-v6'),
+    _, v6, _ = parse_entries(rel(table, 'uexp', 'build/final-v6'),
                              validate_size=not is_garden)
     _, mod_e, _ = parse_entries(mod_path, validate_size=not is_garden)
     pt_raw, pt_e, _ = parse_entries(pt_path, validate_size=not is_garden)
@@ -327,7 +327,7 @@ for table, mod_path, pt_path in CHECKS:
     # nativos pt byte a byte (DevilProfile/SkillName: diff só vs v5
     # nos índices traduzidos, como na validação da v6)
     if table in ('DevilProfile', 'SkillName'):
-        _, base_e, _ = parse_entries(f'final-v5/{table}.uexp')
+        _, base_e, _ = parse_entries(f'build/final-v5/{table}.uexp')
         diffs = [i for i in range(len(base_e))
                  if v7[i]['textfield'] != base_e[i]['textfield']
                  or v7[i]['hashfield'] != base_e[i]['hashfield']]
@@ -335,10 +335,10 @@ for table, mod_path, pt_path in CHECKS:
             expected = set()
             for n in range(1, 7):
                 expected |= {int(i) for i in
-                             json.load(open(f'traducoes-v6/perfis-lote{n}.json'))[table]}
+                             json.load(open(f'traducoes/v6/perfis-lote{n}.json'))[table]}
         else:
             expected = {int(i) for i in
-                        json.load(open('traducoes-v6/skillname.json'))[table]}
+                        json.load(open('traducoes/v6/skillname.json'))[table]}
         assert set(diffs) <= expected, (table, diffs[:10])
     else:
         nat_diff = [i for i in range(len(pt_e)) if real(pt_e[i]['text'])
@@ -375,7 +375,7 @@ for table, mod_path, pt_path in CHECKS:
 changed = []
 for table in TABLES + GARDEN:
     for ext in ('uexp', 'uasset'):
-        a = open(rel(table, ext, 'final-v6'), 'rb').read()
+        a = open(rel(table, ext, 'build/final-v6'), 'rb').read()
         b = open(rel(table, ext), 'rb').read()
         if a != b:
             assert len(a) == len(b), table
@@ -390,18 +390,18 @@ assert item7[416]['text'].rstrip() == 'Essência de Albion'
 print('ItemName 416 =', item7[416]['text'].rstrip())
 
 report['arquivos'] = {}
-for root, _, files in os.walk('final-v7'):
+for root, _, files in os.walk('build/final-v7'):
     for f in sorted(files):
         if f == 'build-info-v7.json':
             continue
         p = os.path.join(root, f)
-        relp = os.path.relpath(p, 'final-v7')
+        relp = os.path.relpath(p, 'build/final-v7')
         report['arquivos'][relp] = {
             'size': os.path.getsize(p),
             'md5': hashlib.md5(open(p, 'rb').read()).hexdigest()}
         print(relp, report['arquivos'][relp]['size'],
               report['arquivos'][relp]['md5'])
 
-json.dump(report, open('final-v7/build-info-v7.json', 'w'),
+json.dump(report, open('build/final-v7/build-info-v7.json', 'w'),
           ensure_ascii=False, indent=1)
-print('final-v7 pronta e validada')
+print('build/final-v7 pronta e validada')

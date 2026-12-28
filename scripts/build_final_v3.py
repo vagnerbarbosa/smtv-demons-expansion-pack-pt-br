@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera final-v3: mescla tabelas oficiais pt + conteúdo novo do mod traduzido.
+"""Gera build/final-v3: mescla tabelas oficiais pt + conteúdo novo do mod traduzido.
 
 Base = tabela oficial pt (oficial-pt/, exportada via FModel).
 Injeta só o conteúdo novo do mod já traduzido (66 perfis, nomes de skills,
@@ -36,9 +36,9 @@ em vez da nossa tradução. Injetados: 70 dos 78 nomes.
 """
 import json, os, re, struct
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE)
-os.makedirs('final-v3', exist_ok=True)
+os.makedirs('build/final-v3', exist_ok=True)
 PAT = re.compile(rb'\x21\x00\x00\x00([0-9A-F]{32})\x00')
 KEEP_OFFICIAL_SKILL = [700, 701, 702, 703, 708, 825, 888, 906]
 
@@ -106,25 +106,26 @@ def patch_uasset(table, new_uexp_size):
             if struct.unpack_from('<q', u, i)[0] == orig - 4]
     assert len(hits) == 1, (table, hits)
     struct.pack_into('<q', u, hits[0], new_uexp_size - 4)
-    open(f'final-v3/{table}.uasset', 'wb').write(bytes(u))
+    open(f'build/final-v3/{table}.uasset', 'wb').write(bytes(u))
     return hits[0]
 
-info = json.load(open('final/build-info.json'))
+lote = json.load(open('traducoes/lote-inicial.json'))
+info = {tb: {'translated': sorted(map(int, lote[tb]))}
+        for tb in ('DevilProfile', 'SkillName')}
 report = {}
 
 # ---------------- DevilProfile ----------------
 _, pt, tail = parse('oficial-pt/DevilProfile.uexp')
-_, fin, _ = parse('final/DevilProfile.uexp', validate_size=False)
 out_entries, slot, livre = [], [], []
 for i, e in enumerate(pt):
     if i in info['DevilProfile']['translated']:
-        prefix, field, modo = inject(e, fin[i]['text'].rstrip())
+        prefix, field, modo = inject(e, lote['DevilProfile'][str(i)])
         (slot if modo == 'slot' else livre).append(i)
         out_entries.append((prefix, e['hashfield'], field))
     else:
         out_entries.append((e['prefix'], e['hashfield'], e['textfield']))
 data = assemble(out_entries, tail, len(pt))
-open('final-v3/DevilProfile.uexp', 'wb').write(data)
+open('build/final-v3/DevilProfile.uexp', 'wb').write(data)
 report['DevilProfile'] = {'orig_pt_size': 754310, 'size': len(data),
                           'entries': len(pt), 'slot_exato': slot,
                           'comprimento_livre': livre,
@@ -133,14 +134,13 @@ print('DevilProfile v3', len(data), 'bytes; slot', len(slot), 'livre', len(livre
 
 # ---------------- SkillName ----------------
 _, pt, tail = parse('oficial-pt/SkillName.uexp')
-_, mod, mod_tail = parse('SkillName.uexp')
-_, fin, _ = parse('final/SkillName.uexp', validate_size=False)
+_, mod, mod_tail = parse('mod-en/SkillName.uexp')
 translated = [i for i in info['SkillName']['translated']
               if i not in KEEP_OFFICIAL_SKILL]
 out_entries, slot, livre = [], [], []
 for i, e in enumerate(pt):
     if i in translated:
-        prefix, field, modo = inject(e, fin[i]['text'].rstrip())
+        prefix, field, modo = inject(e, lote['SkillName'][str(i)])
         (slot if modo == 'slot' else livre).append(i)
         out_entries.append((prefix, e['hashfield'], field))
     else:
@@ -148,13 +148,13 @@ for i, e in enumerate(pt):
 for i in range(len(pt), len(mod)):
     e = mod[i]
     if i in translated:
-        prefix, field, modo = inject(e, fin[i]['text'].rstrip())
+        prefix, field, modo = inject(e, lote['SkillName'][str(i)])
         (slot if modo == 'slot' else livre).append(i)
         out_entries.append((prefix, e['hashfield'], field))
     else:
         out_entries.append((e['prefix'], e['hashfield'], e['textfield']))
 data = assemble(out_entries, mod_tail, len(mod))
-open('final-v3/SkillName.uexp', 'wb').write(data)
+open('build/final-v3/SkillName.uexp', 'wb').write(data)
 report['SkillName'] = {'orig_pt_size': 468985, 'size': len(data),
                        'entries': len(mod), 'anexadas_do_mod': len(mod) - len(pt),
                        'slot_exato': slot, 'comprimento_livre': livre,
@@ -165,23 +165,22 @@ print('SkillName v3', len(data), 'bytes;', len(mod), 'entradas; slot',
 
 # ---------------- CharacterName ----------------
 _, pt, tail = parse('oficial-pt/CharacterName.uexp')
-_, mod, _ = parse('final/CharacterName.uexp')
 out_entries, slot, livre = [], [], []
 for i, e in enumerate(pt):
     if 1119 <= i <= 1134:
-        prefix, field, modo = inject(e, mod[i]['text'])
+        prefix, field, modo = inject(e, lote['CharacterName'][str(i)])
         (slot if modo == 'slot' else livre).append(i)
         out_entries.append((prefix, e['hashfield'], field))
     else:
         out_entries.append((e['prefix'], e['hashfield'], e['textfield']))
 data = assemble(out_entries, tail, len(pt))
-open('final-v3/CharacterName.uexp', 'wb').write(data)
+open('build/final-v3/CharacterName.uexp', 'wb').write(data)
 report['CharacterName'] = {'orig_pt_size': 630676, 'size': len(data),
                            'entries': len(pt), 'slot_exato': slot,
                            'comprimento_livre': livre,
                            'uasset_serialsize_offset': patch_uasset('CharacterName', len(data))}
 print('CharacterName v3', len(data), 'bytes; slot', len(slot), 'livre', len(livre))
 
-json.dump(report, open('final-v3/build-info-v3.json', 'w'),
+json.dump(report, open('build/final-v3/build-info-v3.json', 'w'),
           ensure_ascii=False, indent=1)
-print('final-v3 pronta')
+print('build/final-v3 pronta')

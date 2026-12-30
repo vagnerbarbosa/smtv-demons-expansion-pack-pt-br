@@ -31,8 +31,8 @@ oficial inteira — o inventário está em
 
 ## O que está traduzido
 
-Estado atual: **v10, tradução completa das 21 tabelas com buraco,
-validada em jogo**, com correções de lore após auditoria contra a
+Estado atual: **release v1.0.0** (build interna v10), tradução
+completa das 21 tabelas com buraco, **validada em jogo**, com correções de lore após auditoria contra a
 Megami Tensei Wiki e quebra de linha dos perfis corrigida (veja
 [Qualidade](#qualidade-auditoria-e-correções)).
 
@@ -103,7 +103,9 @@ novas** em 20 tabelas, sem Chain Effects, com as essências nos donos
 daquela versão (Dante, Tiamat, Helel). Inventário em
 [`docs/inventario-versao-antiga.md`](docs/inventario-versao-antiga.md).
 O pak pai em `~mods` precisa ser o da versão correspondente — o
-filho de uma não faz sentido sobre a outra.
+filho de uma não faz sentido sobre a outra. A release v1.0.0 traz
+só o pak pronto da Sp014; para a versão antiga, gere o pak a partir
+das fontes (veja [Como gerar](#como-gerar-o-pak-a-partir-das-fontes)).
 
 ## Como funciona
 
@@ -125,7 +127,7 @@ não funciona: ele não contém o mod, só os textos.
 **Baixe o pak pronto na página de
 [Releases](https://github.com/vagnerbarbosa/smtv-demons-expansion-pack-pt-br/releases)**
 — o arquivo é o `zzDemonExpansion.pt-br_P.pak` (~6 MB), validado em
-jogo. As notas de cada release trazem tamanho e hashes para
+jogo. As notas da release trazem tamanho e hashes para
 conferência; as da v1.0.0 estão em
 [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md).
 
@@ -135,15 +137,18 @@ Sp014 instalado e funcionando. Depois é só copiar o pak filho para
 `Demon Expansion.pak`, e abrir o jogo. Para remover, apague o pak
 filho da pasta `~mods` — nada do jogo ou do mod é alterado.
 
-> O pak pronto fica **só como asset da release**, não no código do
-> repo: os binários derivam de arquivos do jogo e do mod. O repo
-> versiona as **fontes** (textos, scripts e documentação).
+> O pak pronto é distribuído **como asset da release v1.0.0**, não
+> versionado no git: o código do repo guarda só as **fontes**
+> (textos, scripts e documentação), e o binário da release é gerado
+> a partir delas.
 
 ## Como gerar o pak a partir das fontes
 
 Você vai precisar de **FModel** (exportar as tabelas oficiais pt),
-**UnrealPak** (empacotar) e **Python 3**. Nenhum binário do jogo ou
-do mod está neste repositório — você os extrai da sua instalação:
+**UnrealPak** (empacotar) e **Python 3**. As tabelas binárias do
+jogo e do mod não estão versionadas no git — você as extrai da sua
+instalação (o único binário distribuído é o pak filho pronto, como
+asset da release):
 
 1. Exporte as tabelas oficiais pt do jogo base com o FModel
    (*Export Folder* → *Raw Data*, a partir de
@@ -209,14 +214,40 @@ Relato completo em
 
 ## Estrutura do repositório
 
-| Pasta/arquivo | O que é |
-| --- | --- |
-| `README.md` / `RELEASE-v1.0.0.md` | Este documento e as notas da release v1.0.0. |
-| `scripts/` | `build.py` (gerador único) + a cadeia de etapas `build_final_v3.py` … `v10.py`, `build_final_antiga.py` e o parser de tabelas. |
-| `traducoes/` | Textos traduzidos (fonte viva): lote inicial, lotes da v6, skills, correções da auditoria e textos da versão antiga. |
-| `docs/` | Formato das tabelas e causas raiz, auditoria dos demônios, investigação do conflito com o `guest.pak`, inventários e metadados das builds finais. |
-| `oficial-pt/`, `mod-en/`, `antiga-en/` | Tabelas de terceiros extraídas localmente (não versionadas; veja o `.gitignore`). |
-| `build/` | Saída da geração (não versionada). |
+49 arquivos versionados no git: só fontes (textos, scripts e
+documentação). O pak filho pronto não fica no git — ele é asset da
+release v1.0.0.
+
+```text
+.
+├── README.md                  # este documento
+├── RELEASE-v1.0.0.md          # notas da release v1.0.0 (pak pronto lá)
+├── .gitignore                 # tabelas extraídas e build/ fora do repo
+├── scripts/
+│   ├── build.py               # gerador único: python scripts/build.py
+│   ├── build_final_v3.py … build_final_v10.py
+│   │                          # cadeia de etapas da versão Sp014
+│   ├── build_final_antiga.py  # build da versão antiga do mod
+│   └── parse_tabela.py        # parser das tabelas BinTable
+├── traducoes/                 # textos traduzidos (fonte viva)
+│   ├── lote-inicial.json, lote1.json, lote2.json, skills-v4.json
+│   ├── correcoes-v8.json      # correções da auditoria de lore
+│   ├── antiga.json            # textos da versão antiga
+│   └── v6/                    # perfis, skills e loading/garden da v6
+└── docs/
+    ├── formato-e-reinjecao.md # formato das tabelas e causas raiz
+    ├── auditoria-155-demonios.md
+    ├── auditoria-partes/      # auditoria demônio a demônio (6 partes)
+    ├── holawaka-investigacao/ # conflito com o guest.pak
+    ├── inventario-tabelas.md, inventario-versao-antiga.md
+    ├── build-info-v10.json, build-info-antiga-v3.json
+    ├── comando-empacotar.txt  # comando do UnrealPak
+    └── skills-duvidosas.json
+```
+
+Fora do versionamento (veja o `.gitignore`), criadas localmente por
+quem gera o pak: `oficial-pt/`, `mod-en/` e `antiga-en/` (tabelas de
+terceiros extraídas da instalação) e `build/` (saída da geração).
 
 ## Contribuindo
 
@@ -224,8 +255,9 @@ Correções de tradução e atualização para novas versões do mod são
 bem-vindas: abra uma **issue** descrevendo o texto atual, onde ele
 aparece e a sugestão, ou um **pull request** a partir de uma branch
 própria — nada vai direto para a `main`. Ao traduzir, reaproveite a
-terminologia oficial em português e mantenha os perfis em linhas
-curtas, como no original.
+terminologia oficial em português e mantenha os perfis quebrados
+por largura real da fonte (teto de 17,6 em e 34 caracteres por
+linha), como na v10.
 
 ## Créditos e aviso legal
 
@@ -234,9 +266,11 @@ curtas, como no original.
 - O mod **Demons expansion pack** e seus textos originais são de
   **CC Sims**: https://gamebanana.com/mods/528162
 - Esta é uma **tradução de fã, sem fins lucrativos e sem afiliação**
-  com a Atlus, a SEGA ou o autor do mod. O repositório não distribui
-  o jogo nem o mod — apenas os textos traduzidos, os scripts de
-  mescla e a documentação do processo.
+  com a Atlus, a SEGA ou o autor do mod. O projeto não distribui o
+  jogo nem o mod original — distribui os textos traduzidos, os
+  scripts de mescla, a documentação do processo e, como asset da
+  release, o pak filho só com as tabelas traduzidas.
 - Se você é detentor de direitos sobre qualquer material aqui e quer
   que ele seja removido, abra uma issue ou entre em contato: o pedido
   será atendido.
+

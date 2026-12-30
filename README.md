@@ -31,7 +31,9 @@ oficial inteira — o inventário está em
 
 ## O que está traduzido
 
-Estado atual: **release v1.0.0** (build interna v10), tradução
+Estado atual: **release v1.0.0** (build interna v10); a build v11,
+com perfis expandidos dos protagonistas, aguarda validação em jogo.
+Tradução
 completa das 21 tabelas com buraco, **validada em jogo**, com correções de lore após auditoria contra a
 Megami Tensei Wiki e quebra de linha dos perfis corrigida (veja
 [Qualidade](#qualidade-auditoria-e-correções)).
@@ -94,6 +96,13 @@ vazavam para fora da tela. A v10 requebra cada parágrafo por
 **largura real da fonte** (teto de 17,6 em e 34 caracteres por
 linha), validada em jogo. Perfis nativos não foram tocados —
 inclusive o do Koppa Tengu, que escapa da caixa até no pt oficial.
+
+Na v11, os perfis dos **protagonistas de outros jogos** (heróis de
+SMT I/II, Aleph, Flynn, Nanashi, Tadano, Raidou, protagonistas de
+Persona, Dante, Bayonetta etc.), que no mod tinham uma linha só ou
+até "???", foram expandidos com texto novo de fã, só no pt-BR:
+origem factual de cada jogo e uma frase ligando ao tema de SMT V.
+Fonte em [`traducoes/protagonistas-v11.json`](traducoes/protagonistas-v11.json).
 
 ## Versão antiga do mod
 
@@ -160,14 +169,14 @@ asset da release):
 3. Rode o gerador:
 
    ```text
-   python scripts/build.py          # Sp014 (v10) + versão antiga
+   python scripts/build.py          # Sp014 (v11) + versão antiga
    python scripts/build.py sp014    # só a versão atual
    python scripts/build.py antiga   # só a versão antiga
    ```
 
    Por dentro é uma cadeia de etapas (`scripts/build_final_v3.py` …
    `v10.py` e `build_final_antiga.py`), cada uma validando a própria
-   saída; as tabelas finais ficam em `build/final-v10/` (21 tabelas)
+   saída; as tabelas finais ficam em `build/final-v11/` (21 tabelas)
    e `build/final-antiga-v3/` (20 tabelas). Metadados das builds
    finais em [`docs/build-info-v10.json`](docs/build-info-v10.json) e
    [`docs/build-info-antiga-v3.json`](docs/build-info-antiga-v3.json).
@@ -214,7 +223,7 @@ Relato completo em
 
 ## Estrutura do repositório
 
-49 arquivos versionados no git: só fontes (textos, scripts e
+51 arquivos versionados no git: só fontes (textos, scripts e
 documentação). O pak filho pronto não fica no git — ele é asset da
 release v1.0.0.
 
@@ -225,13 +234,14 @@ release v1.0.0.
 ├── .gitignore                 # tabelas extraídas e build/ fora do repo
 ├── scripts/
 │   ├── build.py               # gerador único: python scripts/build.py
-│   ├── build_final_v3.py … build_final_v10.py
+│   ├── build_final_v3.py … build_final_v11.py
 │   │                          # cadeia de etapas da versão Sp014
 │   ├── build_final_antiga.py  # build da versão antiga do mod
 │   └── parse_tabela.py        # parser das tabelas BinTable
 ├── traducoes/                 # textos traduzidos (fonte viva)
 │   ├── lote-inicial.json, lote1.json, lote2.json, skills-v4.json
 │   ├── correcoes-v8.json      # correções da auditoria de lore
+│   ├── protagonistas-v11.json # perfis expandidos (v11)
 │   ├── antiga.json            # textos da versão antiga
 │   └── v6/                    # perfis, skills e loading/garden da v6
 └── docs/

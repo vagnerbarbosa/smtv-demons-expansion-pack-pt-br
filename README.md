@@ -31,8 +31,10 @@ oficial inteira — o inventário está em
 
 ## O que está traduzido
 
-Estado atual: **release v1.0.0** (build interna v10); a build v11,
-com perfis expandidos dos protagonistas, aguarda validação em jogo.
+Estado atual: **release v1.0.0** (build interna v10). A build v11,
+com perfis expandidos dos protagonistas, foi mergeada na `main`; a
+build v12 (fusão normal liberada, veja abaixo) aguarda validação
+em jogo.
 Tradução
 completa das 21 tabelas com buraco, **validada em jogo**, com correções de lore após auditoria contra a
 Megami Tensei Wiki e quebra de linha dos perfis corrigida (veja
@@ -104,6 +106,29 @@ até "???", foram expandidos com texto novo de fã, só no pt-BR:
 origem factual de cada jogo e uma frase ligando ao tema de SMT V.
 Fonte em [`traducoes/protagonistas-v11.json`](traducoes/protagonistas-v11.json).
 
+Na v12, o projeto vai **além de tradução**: libera a **fusão normal**
+dos demônios do mod. No mod, 144 dos 278 demônios novos usáveis
+nunca aparecem como ingrediente na tabela de pares que o jogo
+consulta (`UniteCombineTable`), então não têm match na fusão
+diádica — a maioria só existe como fusão especial de receita única.
+A v12 preserva **todos os 54.909 pares existentes** (receitas
+especiais intactas) e anexa **33.250 pares novos** calculados pela
+regra normal do próprio jogo (raça-resultado pela tabela de raças
+da `UniteTable`; demônio = menor nível da raça-resultado a partir
+da média dos ingredientes + 1, dentro do pool do jogo base — regra
+que reproduz 28.494/28.494 pares base+base existentes). Resultado:
+**278/278 demônios do mod viram ingrediente**. As raças novas sem
+linha na tabela de raças (Sagrado, Onmyo, Invocador, Renomado,
+Bruxa, Ceifador e as de protagonistas) usam uma raça-proxy
+documentada no script, baseada nos jogos anteriores da franquia
+(Famed e Reaper do SMT IV/Apocalypse e Strange Journey, Godly de
+SMT II, Witch de Devil Summoner/Soul Hackers) e nos pares que o
+próprio autor do mod gerou. É uma **mudança de equilíbrio nossa**,
+não do autor do mod: demônio do mod continua saindo só pela receita
+especial dele, mas depois pode ser usado como ingrediente como
+qualquer outro. Detalhe e fontes em
+[`scripts/build_final_v12.py`](scripts/build_final_v12.py).
+
 ## Versão antiga do mod
 
 Também há tradução completa para uma **versão antiga do mod** (pak de
@@ -123,7 +148,8 @@ mod original:
 
 - **Pai:** o `Demon Expansion.pak` original (~3,2 GB), intocado.
 - **Filho:** o `zzDemonExpansion.pt-br_P.pak` (poucos MB), só com as
-  21 tabelas de texto traduzidas/mescladas.
+  21 tabelas de texto traduzidas/mescladas — e, na v12, também a
+  `UniteCombineTable` com a fusão normal liberada.
 
 O jogo carrega os textos em português da pasta `L10N\pt` — **não**
 `L10N\pt-BR` — e é lá que as tabelas do filho ficam, nos mesmos
@@ -165,18 +191,22 @@ asset da release):
    pasta `oficial-pt/` na raiz do repo.
 2. Separe as tabelas em inglês do mod (`L10N/en/...` do pak dele)
    numa pasta `mod-en/` — e, para a versão antiga, as dela em
-   `antiga-en/`.
+   `antiga-en/`. Para a v12, separe também, numa pasta `mod-fusao/`,
+   a `UniteCombineTable.uexp`/`.uasset`, a `UniteTable.uexp` e a
+   `NKMBaseTable.uexp` do pak do mod Sp014
+   (`Project/Content/Blueprints/Gamedata/BinTable/...`).
 3. Rode o gerador:
 
    ```text
-   python scripts/build.py          # Sp014 (v11) + versão antiga
+   python scripts/build.py          # Sp014 (v12) + versão antiga
    python scripts/build.py sp014    # só a versão atual
    python scripts/build.py antiga   # só a versão antiga
    ```
 
    Por dentro é uma cadeia de etapas (`scripts/build_final_v3.py` …
-   `v10.py` e `build_final_antiga.py`), cada uma validando a própria
-   saída; as tabelas finais ficam em `build/final-v11/` (21 tabelas)
+   `v12.py` e `build_final_antiga.py`), cada uma validando a própria
+   saída; as tabelas finais ficam em `build/final-v12/` (21 tabelas
+   de texto + `UniteCombineTable`)
    e `build/final-antiga-v3/` (20 tabelas). Metadados das builds
    finais em [`docs/build-info-v10.json`](docs/build-info-v10.json) e
    [`docs/build-info-antiga-v3.json`](docs/build-info-antiga-v3.json).
@@ -191,6 +221,8 @@ asset da release):
    ├── Common\CharacterName, DevilRace, LoadingMess
    ├── Garden\SpeechType\GardenSpeechMsg_* (13 tabelas)
    └── Item\ItemName, ItemHelpMess
+   Project\Content\Blueprints\Gamedata\BinTable\Unite\
+   └── UniteCombineTable (só v12)
    ```
 
 5. Empacote com o UnrealPak (comando em
@@ -223,7 +255,7 @@ Relato completo em
 
 ## Estrutura do repositório
 
-51 arquivos versionados no git: só fontes (textos, scripts e
+52 arquivos versionados no git: só fontes (textos, scripts e
 documentação). O pak filho pronto não fica no git — ele é asset da
 release v1.0.0.
 
@@ -234,7 +266,7 @@ release v1.0.0.
 ├── .gitignore                 # tabelas extraídas e build/ fora do repo
 ├── scripts/
 │   ├── build.py               # gerador único: python scripts/build.py
-│   ├── build_final_v3.py … build_final_v11.py
+│   ├── build_final_v3.py … build_final_v12.py
 │   │                          # cadeia de etapas da versão Sp014
 │   ├── build_final_antiga.py  # build da versão antiga do mod
 │   └── parse_tabela.py        # parser das tabelas BinTable
@@ -256,7 +288,7 @@ release v1.0.0.
 ```
 
 Fora do versionamento (veja o `.gitignore`), criadas localmente por
-quem gera o pak: `oficial-pt/`, `mod-en/` e `antiga-en/` (tabelas de
+quem gera o pak: `oficial-pt/`, `mod-en/`, `antiga-en/` e `mod-fusao/` (tabelas de
 terceiros extraídas da instalação) e `build/` (saída da geração).
 
 ## Contribuindo

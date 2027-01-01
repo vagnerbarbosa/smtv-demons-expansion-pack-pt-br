@@ -2,6 +2,7 @@
 oficial-pt/
 mod-en/
 antiga-en/
+mod-fusao/
 
 # Saída da geração (scripts/build.py)
 build/

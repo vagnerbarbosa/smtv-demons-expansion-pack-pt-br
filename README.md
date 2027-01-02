@@ -31,12 +31,11 @@ oficial inteira — o inventário está em
 
 ## O que está traduzido
 
-Estado atual: **release v1.0.0** (build interna v10). A build v11,
-com perfis expandidos dos protagonistas, foi mergeada na `main`; a
-build v12 (fusão normal liberada, veja abaixo) aguarda validação
-em jogo.
-Tradução
-completa das 21 tabelas com buraco, **validada em jogo**, com correções de lore após auditoria contra a
+Estado atual: **release v1.2.0** (build interna v12), validada em
+jogo — tradução completa mais a fusão normal liberada (veja abaixo).
+Quem quer **só tradução**, sem mudança de gameplay, fica na
+**release v1.1.0** (build interna v11, perfis expandidos dos
+protagonistas). Tradução completa das 21 tabelas com buraco, com correções de lore após auditoria contra a
 Megami Tensei Wiki e quebra de linha dos perfis corrigida (veja
 [Qualidade](#qualidade-auditoria-e-correções)).
 
@@ -137,7 +136,7 @@ novas** em 20 tabelas, sem Chain Effects, com as essências nos donos
 daquela versão (Dante, Tiamat, Helel). Inventário em
 [`docs/inventario-versao-antiga.md`](docs/inventario-versao-antiga.md).
 O pak pai em `~mods` precisa ser o da versão correspondente — o
-filho de uma não faz sentido sobre a outra. A release v1.0.0 traz
+filho de uma não faz sentido sobre a outra. As releases trazem
 só o pak pronto da Sp014; para a versão antiga, gere o pak a partir
 das fontes (veja [Como gerar](#como-gerar-o-pak-a-partir-das-fontes)).
 
@@ -147,7 +146,8 @@ Arquitetura **pai/filho** de paks, sem redistribuir nem modificar o
 mod original:
 
 - **Pai:** o `Demon Expansion.pak` original (~3,2 GB), intocado.
-- **Filho:** o `zzDemonExpansion.pt-br_P.pak` (poucos MB), só com as
+- **Filho:** o `zzDemonExpansion.pt-br_P.pak` (~6 MB na v1.1.0,
+  ~17 MB na v1.2.0), só com as
   21 tabelas de texto traduzidas/mescladas — e, na v12, também a
   `UniteCombineTable` com a fusão normal liberada.
 
@@ -161,10 +161,13 @@ não funciona: ele não contém o mod, só os textos.
 
 **Baixe o pak pronto na página de
 [Releases](https://github.com/vagnerbarbosa/smtv-demons-expansion-pack-pt-br/releases)**
-— o arquivo é o `zzDemonExpansion.pt-br_P.pak` (~6 MB), validado em
-jogo. As notas da release trazem tamanho e hashes para
-conferência; as da v1.0.0 estão em
-[`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md).
+— o arquivo é o `zzDemonExpansion.pt-br_P.pak`, validado em jogo.
+A release atual é a **v1.2.0** (~17 MB, tradução + fusão normal
+liberada); quem quer só tradução baixa a **v1.1.0** (~6 MB). As
+notas de cada release, com tamanho e hashes para conferência,
+estão em [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md),
+[`RELEASE-v1.1.0.md`](RELEASE-v1.1.0.md) e
+[`RELEASE-v1.2.0.md`](RELEASE-v1.2.0.md).
 
 Pré-requisitos: SMT5V (PC/Steam) com idioma em **português** e o mod
 Sp014 instalado e funcionando. Depois é só copiar o pak filho para
@@ -172,7 +175,7 @@ Sp014 instalado e funcionando. Depois é só copiar o pak filho para
 `Demon Expansion.pak`, e abrir o jogo. Para remover, apague o pak
 filho da pasta `~mods` — nada do jogo ou do mod é alterado.
 
-> O pak pronto é distribuído **como asset da release v1.0.0**, não
+> O pak pronto é distribuído **como asset das releases**, não
 > versionado no git: o código do repo guarda só as **fontes**
 > (textos, scripts e documentação), e o binário da release é gerado
 > a partir delas.
@@ -255,14 +258,16 @@ Relato completo em
 
 ## Estrutura do repositório
 
-52 arquivos versionados no git: só fontes (textos, scripts e
-documentação). O pak filho pronto não fica no git — ele é asset da
-release v1.0.0.
+54 arquivos versionados no git: só fontes (textos, scripts e
+documentação). O pak filho pronto não fica no git — ele é asset
+das releases.
 
 ```text
 .
 ├── README.md                  # este documento
-├── RELEASE-v1.0.0.md          # notas da release v1.0.0 (pak pronto lá)
+├── RELEASE-v1.0.0.md          # notas da release v1.0.0
+├── RELEASE-v1.1.0.md          # notas da release v1.1.0 (só tradução)
+├── RELEASE-v1.2.0.md          # notas da release v1.2.0 (atual)
 ├── .gitignore                 # tabelas extraídas e build/ fora do repo
 ├── scripts/
 │   ├── build.py               # gerador único: python scripts/build.py
@@ -311,7 +316,8 @@ linha), como na v10.
   com a Atlus, a SEGA ou o autor do mod. O projeto não distribui o
   jogo nem o mod original — distribui os textos traduzidos, os
   scripts de mescla, a documentação do processo e, como asset da
-  release, o pak filho só com as tabelas traduzidas.
+  release, o pak filho só com as tabelas traduzidas (e, na
+  v1.2.0, a tabela de fusão com a fusão normal liberada).
 - Se você é detentor de direitos sobre qualquer material aqui e quer
   que ele seja removido, abra uma issue ou entre em contato: o pedido
   será atendido.

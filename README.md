@@ -165,9 +165,9 @@ não funciona: ele não contém o mod, só os textos.
 A release atual é a **v1.2.0** (~17 MB, tradução + fusão normal
 liberada); quem quer só tradução baixa a **v1.1.0** (~6 MB). As
 notas de cada release, com tamanho e hashes para conferência,
-estão em [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md),
-[`RELEASE-v1.1.0.md`](RELEASE-v1.1.0.md) e
-[`RELEASE-v1.2.0.md`](RELEASE-v1.2.0.md).
+estão em [`docs/RELEASE-v1.0.0.md`](docs/RELEASE-v1.0.0.md),
+[`docs/RELEASE-v1.1.0.md`](docs/RELEASE-v1.1.0.md) e
+[`docs/RELEASE-v1.2.0.md`](docs/RELEASE-v1.2.0.md).
 
 Pré-requisitos: SMT5V (PC/Steam) com idioma em **português** e o mod
 Sp014 instalado e funcionando. Depois é só copiar o pak filho para
@@ -265,9 +265,6 @@ das releases.
 ```text
 .
 ├── README.md                  # este documento
-├── RELEASE-v1.0.0.md          # notas da release v1.0.0
-├── RELEASE-v1.1.0.md          # notas da release v1.1.0 (só tradução)
-├── RELEASE-v1.2.0.md          # notas da release v1.2.0 (atual)
 ├── .gitignore                 # tabelas extraídas e build/ fora do repo
 ├── scripts/
 │   ├── build.py               # gerador único: python scripts/build.py
@@ -282,6 +279,9 @@ das releases.
 │   ├── antiga.json            # textos da versão antiga
 │   └── v6/                    # perfis, skills e loading/garden da v6
 └── docs/
+    ├── RELEASE-v1.0.0.md      # notas da release v1.0.0
+    ├── RELEASE-v1.1.0.md      # notas da release v1.1.0 (só tradução)
+    ├── RELEASE-v1.2.0.md      # notas da release v1.2.0 (atual)
     ├── formato-e-reinjecao.md # formato das tabelas e causas raiz
     ├── auditoria-155-demonios.md
     ├── auditoria-partes/      # auditoria demônio a demônio (6 partes)
